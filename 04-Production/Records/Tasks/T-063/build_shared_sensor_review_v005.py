@@ -6,13 +6,15 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+diaphragm = "--diaphragm" in sys.argv
+version = "v006" if diaphragm else "v005"
 root = Path(__file__).resolve().parents[3]
 master_dir = root / "Shared/Assets/Effects/SensorFace"
-demo = root / "Demos/SensorFace_v005"
+demo = root / f"Demos/SensorFace_{version}"
 master_dir.mkdir(parents=True, exist_ok=True)
 demo.mkdir(parents=True, exist_ok=True)
-master = master_dir / "SensorFace_shared_v005.blend"
-fixture = demo / "SensorFace_exchange_v005.blend"
+master = master_dir / f"SensorFace_shared_{version}.blend"
+fixture = demo / f"SensorFace_exchange_{version}.blend"
 if master.exists() or fixture.exists():
     raise FileExistsError("Use a new version or rebuild in a clean checkout.")
 wave = root / "Shared/Assets/Effects/Waveform"
@@ -48,7 +50,7 @@ for poly in mesh.polygons: poly.use_smooth=True
 face = bpy.data.objects.new("ECCO sensor diaphragm",mesh)
 s.collection.objects.link(face)
 mesh.materials.append(material("Diaphragm | satin",(.47,.54,.58)))
-group = bpy.data.node_groups.new("ECCO | radial diaphragm displacement v005","GeometryNodeTree")
+group = bpy.data.node_groups.new(f"ECCO | radial diaphragm displacement {version}","GeometryNodeTree")
 for direction in ("INPUT","OUTPUT"):
     group.interface.new_socket(name="Geometry",in_out=direction,socket_type="NodeSocketGeometry")
 controls = [
@@ -61,6 +63,8 @@ controls = [
     ("Rebound strength", .58, 0, 1, "Fraction of the preceding crest carried into each rebound"),
     ("Lift mm", .72, 0, 5, "Maximum illustrative surface displacement"),
 ]
+if diaphragm:
+    controls.append(("Broad flex mix", .72, 0, 1, "Blend the outward ripple with the broad damped face motion"))
 for label, default, low, high, hint in controls:
     sock = group.interface.new_socket(name=label, in_out="INPUT", socket_type="NodeSocketFloat")
     sock.default_value, sock.min_value, sock.max_value = default, low, high
@@ -110,6 +114,17 @@ attenuation = op("DIVIDE",1,op("ADD",1,op("MULTIPLY",.035,r)))
 limit = unit(op("MULTIPLY",op("SUBTRACT",1,phase),7))
 amplitude = op("MULTIPLY",limit,op("MULTIPLY",edge,attenuation))
 height = op("MULTIPLY",op("DIVIDE",inp.outputs["Lift mm"],649.519),op("MULTIPLY",amplitude,profile))
+if diaphragm:
+    # Fundamental-like circular deflection, with zero displacement and slope at the rim.
+    radial_fraction = unit(op("DIVIDE",r,op("MAXIMUM",.01,reach)))
+    dome = op("POWER",op("SUBTRACT",1,op("MULTIPLY",radial_fraction,radial_fraction)),2)
+    age = op("MAXIMUM",0,op("MULTIPLY",frequency,op("MULTIPLY",elapsed_frames,seconds_per_frame)))
+    oscillation = op("SINE",op("MULTIPLY",math.tau,age))
+    decay = op("POWER",op("MAXIMUM",.001,bounce),age)
+    motion = op("MULTIPLY",oscillation,op("MULTIPLY",decay,limit))
+    broad = op("MULTIPLY",op("DIVIDE",inp.outputs["Lift mm"],1000),op("MULTIPLY",dome,motion))
+    mix = inp.outputs["Broad flex mix"]
+    height = op("ADD",op("MULTIPLY",mix,broad),op("MULTIPLY",op("SUBTRACT",1,mix),height))
 xyz=group.nodes.new("ShaderNodeCombineXYZ"); wire(height,xyz.inputs["Z"])
 deform=group.nodes.new("GeometryNodeSetPosition")
 wire(inp.outputs["Geometry"],deform.inputs["Geometry"]); wire(xyz.outputs[0],deform.inputs["Offset"])
@@ -135,6 +150,10 @@ def linked(path,names):
     return dst.objects
 template,=linked(master,["ECCO sensor diaphragm"])
 cap=duplicate_instance(template,s.collection,"Sensor face | review",{"Flex start frame":10.,"Duration frames":36.})
+if diaphragm:
+    for key,value in {"Duration frames":41., "Visual frequency Hz":2.4, "Ripple width mm":6.,
+                      "Ring spacing mm":8.5, "Rebound strength":.24, "Lift mm":2.3}.items():
+        set_input(cap.modifiers[0],key,value)
 cap.rotation_euler.y=math.pi/2
 def cylinder(name,x,r,depth,mat):
     bpy.ops.mesh.primitive_cylinder_add(vertices=96,radius=r,depth=depth,location=(x,0,0),rotation=(0,math.pi/2,0))
@@ -147,7 +166,7 @@ bpy.context.object.data.materials.append(material("Fixed steel rim",(.35,.43,.47
 ctrl,field=linked(wave/"Waveform_shared_v021.blend",["WF_MASTER_CONTROLS","WF_PULSE_FIELD"])
 s.collection.objects.link(ctrl)
 event=duplicate_instance(field,s.collection,"Linked exchange")
-m=event.modifiers[0];apply_approved_preset(m,19)
+m=event.modifiers[0];apply_approved_preset(m,7 if diaphragm else 19)
 gap=.041
 for k,v in {"Gap length m":gap,"Origin":(0,0,0),"Route axis":(1,0,0),"Up axis":(0,0,1),"Transverse axis":(0,1,0)}.items(): set_input(m,k,v)
 wall=material("Formation",(.16,.125,.095))
@@ -162,7 +181,7 @@ bpy.context.view_layer.update()
 for obj in (target,patch):
     obj.matrix_world=Matrix.Translation(pivot) @ turn @ Matrix.Translation(-pivot) @ obj.matrix_world
 for frame,scale in [(36,.001),(37,.24),(42,1),(75,1)]:
-    patch.scale=(scale,scale,scale);patch.keyframe_insert("scale",frame=frame)
+    patch.scale=(scale,scale,scale);patch.keyframe_insert("scale",frame=frame-(12 if diaphragm else 0))
 bpy.ops.object.camera_add(location=(.079,-.15,.048))
 cam=bpy.context.object;cam.rotation_euler=(Vector((.016,0,0))-cam.location).to_track_quat("-Z","Y").to_euler();cam.data.type="ORTHO";cam.data.ortho_scale=.097;cam.data.clip_start=.0001;s.camera=cam
 s.render.engine="BLENDER_WORKBENCH";s.display.render_aa="FXAA"
@@ -191,6 +210,7 @@ for frame in [18,30,48]+[i for i in range(1,76) if i not in (18,30,48)]:
     timings[frame]=round(elapsed,4)
     assert elapsed<5,(frame,elapsed)
 (demo/"render-times.json").write_text(json.dumps(timings,indent=2))
+
 
 
 
