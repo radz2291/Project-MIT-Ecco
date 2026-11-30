@@ -1,0 +1,5 @@
+# Approved transmit and candidate receive
+
+Radzi selected the original SensorFace_exchange_v007.blend as the approved transmission design. The isolated Receive_v002 fixture derives directly from that file. The add-on receive node group is linked from Shared/Assets/Effects/SensorFace/SensorFace_receive_v002.blend. The shoulder and rim hold still while an illustrative localized indentation and smaller rebound follow returned acoustic energy. First deflection direction and amplitude are design choices.
+
+Echo arrival frame is set from the linked waveform return-head landmark. Response frames spans the arriving packet plus four frames to settle. Receive depth mm adjusts visibility independently of transmission. When a shot retimes its waveform, set these local inputs from its new landmarks. Frame 59 is first receipt in this proof. The surface matches V007 vertex-for-vertex on all 59 preceding and arrival frames. Verified inward response two frames later, rebound, and baseline rest at the last frame. Receive design awaits Radzi review before production use. Scene and MP4 are local, remote media backup unverified.
