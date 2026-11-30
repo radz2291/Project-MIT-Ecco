@@ -1,0 +1,25 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_clear-trail-gaps_v040.mp4",
+  "preview_sha256": "4c2dbee425d287e53a97654afa974eb1897b83584f0c7c869c3e48b9df649a0a",
+  "native_sha256": "ce2c14df128b2756c424a2aab839e40383209a5d99a2ee924d5f9d7ef9c7a148",
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "duration_s": 18,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "backend": "EEVEE Vulkan",
+  "samples": 4,
+  "new_frames": 149,
+  "reused_frames": 283,
+  "new_render_total_seconds": 91.77520110050682,
+  "new_render_mean_seconds": 0.6159409469832673,
+  "new_render_max_seconds": 0.8971542000072077,
+  "benchmark_seconds": {
+    "88": 1.0728219000156969,
+    "208": 0.7778403999982402,
+    "385": 0.785555700014811
+  }
+}
