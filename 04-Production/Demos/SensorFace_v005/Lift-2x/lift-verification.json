@@ -1,0 +1,13 @@
+{
+  "master": "SensorFace_shared_v005.blend",
+  "lift_mm": 1.44,
+  "baseline_mm": 0.72,
+  "verified_frames": [
+    13,
+    18,
+    24,
+    28,
+    35
+  ],
+  "max_seconds": 0.37875030003488064
+}
