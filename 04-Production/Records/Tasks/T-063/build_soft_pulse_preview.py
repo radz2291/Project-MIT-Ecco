@@ -6,7 +6,9 @@ from pathlib import Path
 import bpy
 
 source = Path(bpy.data.filepath)
-out = source.parent / "Soft-pulse"
+stronger = "--stronger" in sys.argv
+lift_mm = 1.45 if stronger else .85
+out = source.parent / ("Soft-pulse-stronger" if stronger else "Soft-pulse")
 out.mkdir(exist_ok=True)
 fixture = out / "SensorFace_soft_pulse.blend"
 if fixture.exists():
@@ -18,7 +20,7 @@ scene = bpy.context.scene
 cap = scene.objects["Sensor face | review"]
 for key,value in {"Flex start frame":10., "Duration frames":41., "Visual frequency Hz":2.8,
                   "Ripple width mm":9., "Ring spacing mm":11., "Rebound strength":.32,
-                  "Lift mm":.85}.items():
+                  "Lift mm":lift_mm}.items():
     set_input(cap.modifiers[0],key,value)
 event = scene.objects["Linked exchange"]
 set_input(event.modifiers[0],"Start frame",8.)
@@ -50,3 +52,4 @@ for f in [15,24,40]+[i for i in range(1,76) if i not in (15,24,40)]:
     times[f]=time.perf_counter()-start
     assert times[f]<5,(f,times[f])
 (out/"timings.json").write_text(json.dumps(times,indent=2))
+
