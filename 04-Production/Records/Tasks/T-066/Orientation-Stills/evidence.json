@@ -1,0 +1,26 @@
+{
+  "S01": {
+    "file": "Shots\\S01-S02\\Scenes\\S01-S02_straight-sub_v031.blend",
+    "frame": 238,
+    "seconds_to_png": 2.264189900015481,
+    "camera": "saved film camera"
+  },
+  "S02": {
+    "file": "Shots\\S01-S02\\Scenes\\S01-S02_straight-sub_v031.blend",
+    "frame": 670,
+    "seconds_to_png": 1.3678534999489784,
+    "camera": "saved film camera"
+  },
+  "S04": {
+    "file": "Shots\\S04\\Scenes\\S04_straight-sub_v049.blend",
+    "frame": 1,
+    "seconds_to_png": 1.295481999986805,
+    "camera": "saved film camera"
+  },
+  "S05": {
+    "file": "Shots\\S05\\Scenes\\S05_straight-sub_v033.blend",
+    "frame": 205,
+    "seconds_to_png": 0.8393832999863662,
+    "camera": "wider diagnostic view at same frame"
+  }
+}
