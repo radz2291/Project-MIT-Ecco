@@ -1,5 +1,7 @@
 # S05 v041 · Offset the trails in time
 
+**Owner approved on 1 December 2026.** [Approval record](v041-owner-approval_2026-12-01.md).
+
 Radzi rejected the v040 trail taper and asked for timing offsets. v041 starts from v039, which contains the preceding rock motion fixes and the full-length trails.
 
 | Marked moment | Trail timing relative to v039 |
