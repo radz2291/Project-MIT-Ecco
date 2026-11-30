@@ -6,8 +6,9 @@ import bpy
 root=Path(__file__).resolve().parents[3]
 source=root/"Demos/SensorFace_v007/SensorFace_exchange_v007.blend"
 assert Path(bpy.data.filepath).resolve()==source.resolve()
-wide = "--wide" in sys.argv
-revision = "v003" if wide else "v002"
+drum = "--drum" in sys.argv
+wide = drum or "--wide" in sys.argv
+revision = "v004" if drum else ("v003" if wide else "v002")
 lib=root/f"Shared/Assets/Effects/SensorFace/SensorFace_receive_{revision}.blend"
 out=root/f"Demos/SensorFace_v007/Receive_{revision}"
 fixture=out/"SensorFace_send_receive.blend"
@@ -38,6 +39,10 @@ if wide:
     footprint=g.interface.new_socket(name="Peak footprint fraction",in_out="INPUT",socket_type="NodeSocketFloat")
     footprint.min_value,footprint.max_value,footprint.default_value=.05,.85,1/3
     footprint.description="Diameter at half depth, relative to sensor diameter"
+if drum:
+    bounce=g.interface.new_socket(name="Rebound strength",in_out="INPUT",socket_type="NodeSocketFloat")
+    bounce.min_value,bounce.max_value,bounce.default_value=0,1,.70
+    bounce.description="First outward rebound relative to the incoming indentation"
 inputs=g.nodes.new("NodeGroupInput")
 def wire(v,d):
     if isinstance(v,bpy.types.NodeSocket):g.links.new(v,d)
@@ -65,6 +70,17 @@ if wide:
     def lobe(t):
         return calc("POWER",calc("SINE",calc("MULTIPLY",math.pi,t)),2)
     cycle=calc("SUBTRACT",lobe(ingress),calc("MULTIPLY",.28,lobe(recoil)))
+    if drum:
+        def ease(start,end):
+            t=unit(calc("DIVIDE",calc("SUBTRACT",u,start),end-start))
+            return calc("MULTIPLY",.5,calc("SUBTRACT",1,calc("COSINE",calc("MULTIPLY",math.pi,t))))
+        spring=inputs.outputs["Rebound strength"]
+        residual=calc("MULTIPLY",.30,spring)
+        cycle=ease(0,.28)
+        cycle=calc("SUBTRACT",cycle,calc("MULTIPLY",calc("ADD",1,spring),ease(.28,.56)))
+        cycle=calc("ADD",cycle,calc("MULTIPLY",calc("ADD",spring,residual),ease(.56,.79)))
+        cycle=calc("SUBTRACT",cycle,calc("MULTIPLY",residual,ease(.79,1)))
+        cycle=calc("MULTIPLY",cycle,calc("LESS_THAN",u,1))
     decay=1
     growth=unit(calc("MULTIPLY",ingress,2))
     smooth=calc("MULTIPLY",calc("POWER",growth,2),calc("SUBTRACT",3,calc("MULTIPLY",2,growth)))
@@ -104,7 +120,10 @@ for f in range(1,int(head)+1):assert surface(f)==baseline[f]
 if wide:
     centers=[surface(int(head)+i)[0] for i in range(16)]
     assert centers.index(min(centers)) in (4,5)
-    assert centers[12]>.0005
+    if drum:
+        assert centers[8]>.0012 and centers[12]<-.0003
+    else:
+        assert centers[12]>.0005
     def half_radius(f):
         z=surface(f)
         return max(i/48 for i in range(1,49) if z[1+(i-1)*96]<z[0]/2)
@@ -119,6 +138,7 @@ for f in [int(head)+2,18,48]+[f for f in range(1,76) if f not in (int(head)+2,18
     start=time.perf_counter();bpy.ops.render.render(write_still=True);times[f]=time.perf_counter()-start
     assert times[f]<5,(f,times[f])
 (out/"verification.json").write_text(json.dumps(dict(waveform=marks,transmit_matches_through=head,peak_frame_seconds=max(times.values())),indent=2))
+
 
 
 

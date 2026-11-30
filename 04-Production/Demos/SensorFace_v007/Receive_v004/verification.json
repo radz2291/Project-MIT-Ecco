@@ -1,0 +1,12 @@
+{
+  "waveform": {
+    "Send head arrival": 37.0,
+    "Send tail arrival": 46.0,
+    "Return start": 47.0,
+    "Return head arrival": 59.0,
+    "Return tail arrival": 68.0,
+    "Cycle frames": 74.0
+  },
+  "transmit_matches_through": 59.0,
+  "peak_frame_seconds": 0.8018375000101514
+}
