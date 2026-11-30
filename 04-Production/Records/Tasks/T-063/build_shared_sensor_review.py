@@ -6,8 +6,9 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
-extra_ripple = "--extra-ripple" in sys.argv
-version = "v007" if extra_ripple else "v001"
+soft_tail = "--soft-tail" in sys.argv
+extra_ripple = soft_tail or "--extra-ripple" in sys.argv
+version = "v008" if soft_tail else ("v007" if extra_ripple else "v001")
 root = Path(__file__).resolve().parents[3]
 master_dir = root / "Shared/Assets/Effects/SensorFace"
 demo = root / f"Demos/SensorFace_{version}"
@@ -62,6 +63,10 @@ if extra_ripple:
     count.max_value=4
     count.default_value=1.4
     count.description="Oscillations within the original V001 settling envelope"
+if soft_tail:
+    tail = group.interface.new_socket(name="Tail cycles",in_out="INPUT",socket_type="NodeSocketFloat")
+    tail.min_value, tail.max_value, tail.default_value = 0, 4, 2
+    tail.description = "Additional decaying cycles after the main ripple"
 inp=group.nodes.new("NodeGroupInput")
 out=group.nodes.new("NodeGroupOutput")
 def wire(value, socket):
@@ -84,6 +89,22 @@ age=op("SUBTRACT",phase,op("MULTIPLY",radius,.43))
 u=op("MINIMUM",1,op("MAXIMUM",0,op("DIVIDE",age,.57)))
 envelope=op("MULTIPLY",op("SINE",op("MULTIPLY",u,math.pi)),op("SUBTRACT",1,op("POWER",radius,4)))
 angular_span=op("MULTIPLY",math.tau,inp.outputs["Ripple cycles"]) if extra_ripple else math.tau*1.4
+if soft_tail:
+    # Blend into an exponential release during the final part of the main packet.
+    cycles = inp.outputs["Ripple cycles"]
+    tails = inp.outputs["Tail cycles"]
+    progress = op("MAXIMUM",0,op("DIVIDE",age,.57))
+    late = op("MAXIMUM",0,op("SUBTRACT",progress,.80))
+    blend = op("MINIMUM",1,op("MULTIPLY",late,8))
+    blend = op("MULTIPLY",op("POWER",blend,2),op("SUBTRACT",3,op("MULTIPLY",2,blend)))
+    release = op("MULTIPLY",math.sin(.80*math.pi),op("EXPONENT",op("MULTIPLY",-2.9,late)))
+    main = op("SINE",op("MULTIPLY",math.pi,u))
+    env = op("ADD",main,op("MULTIPLY",blend,op("SUBTRACT",release,main)))
+    left = op("ADD",tails,op("MULTIPLY",cycles,op("SUBTRACT",1,progress)))
+    taper = op("MINIMUM",1,op("MAXIMUM",0,op("MULTIPLY",left,2)))
+    taper = op("MULTIPLY",op("POWER",taper,2),op("SUBTRACT",3,op("MULTIPLY",2,taper)))
+    envelope = op("MULTIPLY",op("MULTIPLY",env,taper),op("SUBTRACT",1,op("POWER",radius,4)))
+    u = progress
 height=op("MULTIPLY",inp.outputs["Peak scale m"],op("MULTIPLY",envelope,op("SINE",op("MULTIPLY",u,angular_span))))
 xyz=group.nodes.new("ShaderNodeCombineXYZ"); wire(height,xyz.inputs["Z"])
 deform=group.nodes.new("GeometryNodeSetPosition")
@@ -160,6 +181,7 @@ for frame in [18,30,48]+[i for i in range(1,76) if i not in (18,30,48)]:
     timings[frame]=round(elapsed,4)
     assert elapsed<5,(frame,elapsed)
 (demo/"render-times.json").write_text(json.dumps(timings,indent=2))
+
 
 
 
