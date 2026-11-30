@@ -1,4 +1,4 @@
-"""Ease the marked cutting paths in S05 v037 or, with --middle, v038."""
+"""Ease the marked cutting paths in v037, v038 (--middle), or v039 (--outgoing)."""
 
 from hashlib import file_digest
 import json
@@ -67,8 +67,18 @@ def screen_position(position):
 source = Path(bpy.data.filepath)
 shot = source.parents[1]
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-assert args in ([], ["--middle"])
-if args:
+assert args in ([], ["--middle"], ["--outgoing"])
+if args == ["--outgoing"]:
+    source_stem = "S05_middle-cutting_v038"
+    source_note = "v038-middle-cutting"
+    source_cache, output_cache = "v038", "v039"
+    output_stem = "S05_outgoing-cuttings_v039"
+    output_note = "v039-outgoing-cuttings"
+    names = [f"S05_v018_Cutting_0_{i}" for i in range(3)]
+    first, last = 293, 326
+    marked_frame, core_range = 311, (302, 312)
+    benchmark_frames = (294, 306, 311, 325)
+elif args == ["--middle"]:
     source_stem = "S05_pad-edge-cuttings_v037"
     source_note = "v037-pad-edge"
     source_cache, output_cache = "v037", "v038"

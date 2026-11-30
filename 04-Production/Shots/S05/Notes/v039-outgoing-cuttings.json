@@ -1,0 +1,75 @@
+{
+  "source": "S05_middle-cutting_v038.blend",
+  "source_sha256": "74b209e2482140e3373513c061430d1281cc2ffb3e14bd8597d268a2f8d6fc58",
+  "native": "S05_outgoing-cuttings_v039.blend",
+  "native_sha256": "222bf836f9e254d1625bd30cc8c7fe4b231fc84349e3ad1c5dc5658c547f5825",
+  "marked_frame_match": 311,
+  "targeted_frames": [
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325
+  ],
+  "step_measurement_range": [
+    302,
+    312
+  ],
+  "cuttings": {
+    "S05_v018_Cutting_0_0": {
+      "peak_screen_step_change_before_pixels_per_frame_squared": 5.348705695427537,
+      "peak_screen_step_change_after_pixels_per_frame_squared": 0.3164801781902466,
+      "maximum_move_m": 0.0018688308267037082,
+      "outward_lift_m": 0,
+      "clearance_samples": 133,
+      "minimum_wall_m": 0.015346653799049925,
+      "minimum_steel_vertex_distance_m": 0.015547176823019981
+    },
+    "S05_v018_Cutting_0_1": {
+      "peak_screen_step_change_before_pixels_per_frame_squared": 5.168302331380778,
+      "peak_screen_step_change_after_pixels_per_frame_squared": 0.30753705972789686,
+      "maximum_move_m": 0.0023802438619948633,
+      "outward_lift_m": 0,
+      "clearance_samples": 133,
+      "minimum_wall_m": 0.01616067069857563,
+      "minimum_steel_vertex_distance_m": 0.016810249537229538
+    },
+    "S05_v018_Cutting_0_2": {
+      "peak_screen_step_change_before_pixels_per_frame_squared": 2.765139250602462,
+      "peak_screen_step_change_after_pixels_per_frame_squared": 0.29960018293893814,
+      "maximum_move_m": 0.0013908135836391345,
+      "outward_lift_m": 0,
+      "clearance_samples": 133,
+      "minimum_wall_m": 0.015144054292206055,
+      "minimum_steel_vertex_distance_m": 0.018462227657437325
+    }
+  },
+  "quarter_frame_spacing": 0.25
+}

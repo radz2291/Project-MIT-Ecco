@@ -1,0 +1,26 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_outgoing-cuttings_v039.mp4",
+  "preview_sha256": "3c0f3d2f3553a092e04251fb0b6ccb1b8b367389b7edb91e8b1a8cf7a5e32b59",
+  "native_sha256": "222bf836f9e254d1625bd30cc8c7fe4b231fc84349e3ad1c5dc5658c547f5825",
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "duration_s": 18,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "backend": "EEVEE Vulkan",
+  "samples": 4,
+  "new_frames": 32,
+  "reused_frames": 400,
+  "new_render_total_seconds": 23.847164300153963,
+  "new_render_mean_seconds": 0.7452238843798114,
+  "new_render_max_seconds": 1.0632131000165828,
+  "benchmark_seconds": {
+    "294": 1.2025797999813221,
+    "306": 0.8396926000132225,
+    "311": 0.7203684999840334,
+    "325": 0.8182013999903575
+  }
+}
