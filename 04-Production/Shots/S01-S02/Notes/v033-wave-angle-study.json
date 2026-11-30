@@ -1,0 +1,50 @@
+[
+  {
+    "event": 1,
+    "frame": 325,
+    "before_degrees": 0.49466752194260266,
+    "after_degrees": 28.993892065343942,
+    "crest_projection_before": 0.9846743941307068,
+    "crest_projection_after": 1.0
+  },
+  {
+    "event": 2,
+    "frame": 385,
+    "before_degrees": -0.6540577167678521,
+    "after_degrees": 27.987597480067706,
+    "crest_projection_before": 0.9850863078027032,
+    "crest_projection_after": 1.0
+  },
+  {
+    "event": 3,
+    "frame": 445,
+    "before_degrees": -1.6582196926502775,
+    "after_degrees": 26.841030180532897,
+    "crest_projection_before": 0.9855374505277723,
+    "crest_projection_after": 1.0
+  },
+  {
+    "event": 4,
+    "frame": 505,
+    "before_degrees": -7.363212067104882,
+    "after_degrees": 9.617255593042302,
+    "crest_projection_before": 0.9956258367747068,
+    "crest_projection_after": 1.0
+  },
+  {
+    "event": 5,
+    "frame": 565,
+    "before_degrees": -77.38653756587195,
+    "after_degrees": -77.38653756587195,
+    "crest_projection_before": 0.4314906429499388,
+    "crest_projection_after": 1.0
+  },
+  {
+    "event": 6,
+    "frame": 625,
+    "before_degrees": -74.99560698332562,
+    "after_degrees": -74.99560698332562,
+    "crest_projection_before": 0.7310887165367603,
+    "crest_projection_after": 1.0
+  }
+]

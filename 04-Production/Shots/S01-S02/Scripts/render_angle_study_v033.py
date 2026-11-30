@@ -1,0 +1,36 @@
+"""Two full-cadence camera excerpts for the S02 angle decision."""
+import bpy
+import json
+import sys
+import time
+import traceback
+from pathlib import Path
+
+native=Path(bpy.data.filepath)
+assert native.name=="S01-S02_wave-angle-study_v033.blend"
+shot=native.parent.parent
+sys.path.insert(0,str(shot/"Scripts"))
+from stable_full_export_v026 import Exporter
+out=shot/"Previews"/native.stem
+out.mkdir(exist_ok=True)
+def run():
+    try:
+        s=bpy.context.scene
+        ex=Exporter(960,540)
+        s.frame_set(313)
+        ex.export(out/"warm.png")
+        times={}
+        for f in dict.fromkeys((313,343,553,581,*range(295,355),*range(535,595))):
+            start=time.perf_counter()
+            s.frame_set(f)
+            ex.export(out/f"f{f:04}.png")
+            sec=time.perf_counter()-start
+            assert sec<5,(f,sec)
+            times[f]=sec
+        ex.close()
+        (out/"times.json").write_text(json.dumps(times))
+    except Exception:
+        (out/"error.txt").write_text(traceback.format_exc())
+    finally:
+        bpy.ops.wm.quit_blender()
+bpy.app.timers.register(run,first_interval=1)
