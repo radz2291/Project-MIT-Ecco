@@ -8,7 +8,7 @@ from pathlib import Path
 import bpy
 native = Path(bpy.data.filepath)
 shot = native.parent.parent
-s02 = native.stem == "S01-S02_sensor-exchange_v032"
+s02 = native.stem in {"S01-S02_sensor-exchange_v032", "S01-S02_wave-thickness_v034"}
 assert s02 or native.stem in {"S04_sensor-exchange_v050", "S04_wave-and-camera_v051"}
 out = shot / "Previews" / native.stem
 out.mkdir(exist_ok=True, parents=True)
@@ -66,5 +66,6 @@ if s02:
     bpy.app.timers.register(run,first_interval=1)
 else:
     run()
+
 
 
