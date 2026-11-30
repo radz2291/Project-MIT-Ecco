@@ -1,6 +1,7 @@
 """Version the shared downhole adapter and verify its four shot consumers."""
 
 import json
+import sys
 from hashlib import file_digest
 from math import cos, hypot, pi, sin, tau
 from pathlib import Path
@@ -11,13 +12,19 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 
-record = Path(__file__).resolve().parent
-production = record.parents[2]
+base_record = Path(__file__).resolve().parent
+continuous = '--continuous-sub' in sys.argv
+record = base_record.with_name('T-065') if continuous else base_record
+record.mkdir(exist_ok=True)
+production = base_record.parents[2]
 bha = production / 'Shared/Assets/Hardware/BHA'
 old_master = bha / 'BHA_film_v009_ecco063.blend'
 new_master = bha / 'BHA_film_v010_tapered-adapter.blend'
 old_core = bha / 'Dependencies/BHA_core_satin_v002_ecco063.blend'
 new_core = bha / 'Dependencies/BHA_core_satin_v003_tapered-adapter.blend'
+if continuous:
+    old_master, new_master = new_master, bha / 'BHA_film_v011_continuous-sub.blend'
+    old_core, new_core = new_core, bha / 'Dependencies/BHA_core_satin_v004_continuous-sub.blend'
 part = 'DOWNHOLE_ADAPTER'
 edge = 'DOWNHOLE_ADAPTER design edges v033'
 segments = 64
@@ -99,12 +106,27 @@ assert abs(start - 2.4) < 1e-5 and abs(end - 2.52) < 1e-5
 # Short axial lands and tangent bevels surround the single machined taper.
 profile = [(start, narrow), (start + .002, narrow), (start + .006, narrow + .0012),
            (end - .009, wide - .0019), (end - .004, wide), (end, wide)]
+if continuous:
+    # The marked silhouette covers the lower part of the source neck and the
+    # visible collar. The shared mesh represents their joined exterior for film.
+    collar_end_x = end_ring(points(collar, collar_pose), max)[0]
+    start, end = 2.29, collar_end_x
+    profile = [(start, .088), (start + .006, .091), (start + .016, .092),
+               (2.40, .097), (2.50, wide - .0008), (2.535, wide), (end, wide)]
+    narrow = profile[0][1]
+    neck = [v for v in points(tool, tool_pose) if start <= v.x <= 2.4]
+    for vertex in neck:
+        earlier, later = next((a, b) for a, b in zip(profile, profile[1:]) if a[0] <= vertex.x <= b[0])
+        u = (vertex.x - earlier[0]) / (later[0] - earlier[0])
+        assert hypot(vertex.y, vertex.z) < earlier[1] + u * (later[1] - earlier[1]) + 1e-6
 assert all(a[0] < b[0] and a[1] <= b[1] for a, b in zip(profile, profile[1:]))
 open_file(old_core)
 adapter = bpy.data.objects[part]
 mesh_name = adapter.data.name
 assert adapter.library is None and adapter.matrix_world.is_identity
 build_mesh(adapter.data, profile, bore)
+if continuous:
+    bpy.data.objects['DOWNHOLE_COLLAR'].hide_render = True
 save_new(new_core)
 
 open_file(old_master)
@@ -147,6 +169,9 @@ def replace_technical_adapter():
         for point, (x, r) in zip(spline.points, profile):
             angle = pi * i / 2
             point.co = (x, r * cos(angle), r * sin(angle), 1)
+    if continuous:
+        bpy.data.objects['DOWNHOLE_COLLAR'].hide_render = True
+        bpy.data.objects['DOWNHOLE_COLLAR design edges v033'].hide_render = True
 
 
 def signature(scene, frame):
@@ -189,6 +214,12 @@ consumers = {
     'S05': ('S05_corrected-orientation_v030.blend', 'S05_tapered-adapter_v031.blend',
             (3, 10, 20, 56, 110, 175, 205, 270, 333)),
 }
+if continuous:
+    consumers = {
+        'S01-S02': ('S01-S02_tapered-adapter_v029.blend', 'S01-S02_continuous-sub_v030.blend', consumers['S01-S02'][2]),
+        'S04': ('S04_tapered-adapter_v047.blend', 'S04_continuous-sub_v048.blend', consumers['S04'][2]),
+        'S05': ('S05_tapered-adapter_v031.blend', 'S05_continuous-sub_v032.blend', consumers['S05'][2]),
+    }
 for shot, (original, candidate, frames) in consumers.items():
     directory = production / 'Shots' / shot / 'Scenes'
     source, output = directory / original, directory / candidate

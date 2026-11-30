@@ -9,7 +9,11 @@ import bpy
 
 output = Path(__file__).resolve().parent
 scene = bpy.context.scene
-assert Path(bpy.data.filepath).name == 'S01-S02_tapered-adapter_v029.blend'
+native = Path(bpy.data.filepath).name
+continuous = native == 'S01-S02_continuous-sub_v030.blend'
+assert continuous or native == 'S01-S02_tapered-adapter_v029.blend'
+if continuous:
+    output = output.with_name('T-065')
 assert scene.render.engine == 'BLENDER_WORKBENCH'
 scene.frame_set(238)
 render = scene.render
@@ -19,7 +23,7 @@ render.border_min_x, render.border_max_x = .415, .585
 render.border_min_y, render.border_max_y = .008, .49
 render.resolution_percentage = 100
 render.image_settings.file_format = 'PNG'
-path = output / 'ECCO-064_tapered-adapter.png'
+path = output / ('ECCO-065_continuous-sub.png' if continuous else 'ECCO-064_tapered-adapter.png')
 render.filepath = str(path)
 
 for width, height in ((3840, 2160), (2880, 1620), (1920, 1080)):

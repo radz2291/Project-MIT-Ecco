@@ -1,0 +1,174 @@
+{
+  "profile_m": [
+    [
+      2.29,
+      0.088
+    ],
+    [
+      2.296,
+      0.091
+    ],
+    [
+      2.306,
+      0.092
+    ],
+    [
+      2.4,
+      0.097
+    ],
+    [
+      2.5,
+      0.103975001369809
+    ],
+    [
+      2.535,
+      0.104775001369809
+    ],
+    [
+      2.9000000953674316,
+      0.104775001369809
+    ]
+  ],
+  "bore_radius_m": 0.03571874906564612,
+  "S01-S02": {
+    "source": "S01-S02_tapered-adapter_v029.blend",
+    "source_sha256": "d6e8b11027c505da8d76661a831795b2ca38ff7cfae90fd969b5b1ce7f9ad943",
+    "native": "S01-S02_continuous-sub_v030.blend",
+    "native_sha256": "568fb9cd826b09dbe522f8d4b5a125e9ebc5dd2e9b03c71f851cf6b1d0bc0b77",
+    "checked_frames": [
+      180,
+      238,
+      240,
+      265,
+      313,
+      333,
+      640,
+      670
+    ],
+    "on_screen_bounds": {
+      "180": [
+        0.4944,
+        0.6047,
+        0.5056,
+        0.6643
+      ],
+      "238": [
+        0.4859,
+        0.7592,
+        0.5141,
+        0.9086
+      ],
+      "240": [
+        0.4859,
+        0.7592,
+        0.5141,
+        0.9086
+      ],
+      "265": [
+        0.5349,
+        0.8633,
+        0.5873,
+        1.1419
+      ],
+      "640": [
+        0.0869,
+        0.841,
+        0.2859,
+        1.1747
+      ],
+      "670": [
+        0.1169,
+        0.7575,
+        0.2718,
+        0.9789
+      ]
+    },
+    "camera_and_component_transforms_match": true
+  },
+  "S04": {
+    "source": "S04_tapered-adapter_v047.blend",
+    "source_sha256": "fe219db8d79f572c7f64b536568a72fcd61e7fa9e0ee831654d6b14b05a20e17",
+    "native": "S04_continuous-sub_v048.blend",
+    "native_sha256": "6eebc1dfc6fde0a592491c49eb1db2709b06621fadc98012bb9a0ed284da1317",
+    "checked_frames": [
+      1,
+      80,
+      215,
+      350,
+      380,
+      402
+    ],
+    "on_screen_bounds": {
+      "1": [
+        0.3705,
+        0.9875,
+        0.5261,
+        1.3168
+      ],
+      "350": [
+        0.6711,
+        -0.1277,
+        0.9232,
+        0.3113
+      ],
+      "380": [
+        0.6229,
+        -0.1125,
+        0.911,
+        0.39
+      ],
+      "402": [
+        0.5764,
+        -0.0973,
+        0.8981,
+        0.4641
+      ]
+    },
+    "camera_and_component_transforms_match": true
+  },
+  "S05": {
+    "source": "S05_tapered-adapter_v031.blend",
+    "source_sha256": "3951f8bec2f01a231229f4bafba02a1f4bdd54ce02080ac0ecc9b10bab1fc4d5",
+    "native": "S05_continuous-sub_v032.blend",
+    "native_sha256": "913652d755925e6bf28551275fee829f71e8d49e7f352893adf8f96fc1db3833",
+    "checked_frames": [
+      3,
+      10,
+      20,
+      56,
+      110,
+      175,
+      205,
+      270,
+      333
+    ],
+    "on_screen_bounds": {
+      "3": [
+        0.698,
+        0.805,
+        1.0276,
+        1.3571
+      ],
+      "10": [
+        0.7006,
+        0.8092,
+        1.0315,
+        1.3637
+      ],
+      "20": [
+        0.7083,
+        0.9443,
+        1.0567,
+        1.5577
+      ]
+    },
+    "camera_and_component_transforms_match": true,
+    "effect_mesh_checks_with_no_overlap": 301
+  },
+  "shared_file_sha256": {
+    "BHA_core_satin_v003_tapered-adapter.blend": "0ab23c4a1e9370c9a07685a9d40b75f7e0e79e09beba3cfbb73cdeda61acd67c",
+    "BHA_film_v010_tapered-adapter.blend": "5773fa0d5d6bb0983e1d957b1b5cf31bc12c1267ccb7157c3ae2037513eee715",
+    "BHA_core_satin_v004_continuous-sub.blend": "86c0bd6048eb5372688d150bb7f90bd2ce9144c62a76379a79f41a7f85ed656d",
+    "BHA_film_v011_continuous-sub.blend": "cdbf282e226623aaedac48c872f44265bfbb5ccbb5460a142b1355b91a5dfad7"
+  }
+}
