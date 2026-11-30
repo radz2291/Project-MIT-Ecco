@@ -6,8 +6,10 @@ import bpy
 root=Path(__file__).resolve().parents[3]
 source=root/"Demos/SensorFace_v007/SensorFace_exchange_v007.blend"
 assert Path(bpy.data.filepath).resolve()==source.resolve()
-lib=root/"Shared/Assets/Effects/SensorFace/SensorFace_receive_v002.blend"
-out=root/"Demos/SensorFace_v007/Receive_v002"
+wide = "--wide" in sys.argv
+revision = "v003" if wide else "v002"
+lib=root/f"Shared/Assets/Effects/SensorFace/SensorFace_receive_{revision}.blend"
+out=root/f"Demos/SensorFace_v007/Receive_{revision}"
 fixture=out/"SensorFace_send_receive.blend"
 if lib.exists() or fixture.exists():
     raise FileExistsError("Use a new revision")
@@ -25,13 +27,17 @@ def surface(frame):
     obj=bpy.data.objects["Sensor face | review"].evaluated_get(bpy.context.evaluated_depsgraph_get())
     return [v.co.z for v in obj.data.vertices]
 baseline={f:surface(f) for f in range(1,76)}
-g=bpy.data.node_groups.new("ECCO | echo receive v002","GeometryNodeTree")
+g=bpy.data.node_groups.new(f"ECCO | echo receive {revision}","GeometryNodeTree")
 for direction in ("INPUT","OUTPUT"):
     g.interface.new_socket(name="Geometry",in_out=direction,socket_type="NodeSocketGeometry")
 for name,value,minimum in [("Echo arrival frame",head,-10000),("Response frames",tail-head+4,1),("Receive depth mm",1.55,0)]:
     socket=g.interface.new_socket(name=name,in_out="INPUT",socket_type="NodeSocketFloat")
     socket.default_value=value
     socket.min_value=minimum
+if wide:
+    footprint=g.interface.new_socket(name="Peak footprint fraction",in_out="INPUT",socket_type="NodeSocketFloat")
+    footprint.min_value,footprint.max_value,footprint.default_value=.05,.85,1/3
+    footprint.description="Diameter at half depth, relative to sensor diameter"
 inputs=g.nodes.new("NodeGroupInput")
 def wire(v,d):
     if isinstance(v,bpy.types.NodeSocket):g.links.new(v,d)
@@ -50,6 +56,21 @@ position=g.nodes.new("GeometryNodeInputPosition")
 length=g.nodes.new("ShaderNodeVectorMath");length.operation="LENGTH";wire(position.outputs[0],length.inputs[0])
 r=calc("MINIMUM",1,calc("DIVIDE",length.outputs["Value"],.02))
 shape=calc("POWER",calc("SUBTRACT",1,calc("MULTIPLY",r,r)),28)
+if wide:
+    def unit(x):
+        return calc("MINIMUM",1,calc("MAXIMUM",0,x))
+    # Incoming pressure builds across the packet, with one smaller lobe after passage.
+    ingress=unit(calc("DIVIDE",u,.6))
+    recoil=unit(calc("DIVIDE",calc("SUBTRACT",u,.6),.4))
+    def lobe(t):
+        return calc("POWER",calc("SINE",calc("MULTIPLY",math.pi,t)),2)
+    cycle=calc("SUBTRACT",lobe(ingress),calc("MULTIPLY",.28,lobe(recoil)))
+    decay=1
+    growth=unit(calc("MULTIPLY",ingress,2))
+    smooth=calc("MULTIPLY",calc("POWER",growth,2),calc("SUBTRACT",3,calc("MULTIPLY",2,growth)))
+    width=calc("MULTIPLY",inputs.outputs["Peak footprint fraction"],calc("ADD",.55,calc("MULTIPLY",.45,smooth)))
+    exponent=calc("DIVIDE",math.log(.5),calc("LOGARITHM",calc("SUBTRACT",1,calc("POWER",width,2)),math.e))
+    shape=calc("POWER",calc("SUBTRACT",1,calc("POWER",r,2)),exponent)
 offset=calc("MULTIPLY",calc("DIVIDE",inputs.outputs["Receive depth mm"],-1000),calc("MULTIPLY",shape,calc("MULTIPLY",cycle,decay)))
 xyz=g.nodes.new("ShaderNodeCombineXYZ");wire(offset,xyz.inputs["Z"])
 deform=g.nodes.new("GeometryNodeSetPosition");wire(inputs.outputs["Geometry"],deform.inputs["Geometry"]);wire(xyz.outputs[0],deform.inputs["Offset"])
@@ -66,6 +87,9 @@ bpy.data.node_groups.remove(g)
 with bpy.data.libraries.load(str(lib),link=True) as (src,dst):dst.node_groups=[name]
 m=s.objects["Sensor face | review"].modifiers.new("Echo received | pressure response","NODES");m.node_group=dst.node_groups[0]
 set_input(m,"Echo arrival frame",head);set_input(m,"Response frames",tail-head+4)
+if wide:
+    set_input(m,"Response frames",(tail-head)/.6)
+    set_input(m,"Receive depth mm",2.)
 s.frame_set(1)
 frames=out/"frames";frames.mkdir(exist_ok=True)
 s.render.filepath=str(frames/"f")
@@ -77,7 +101,16 @@ bpy.ops.wm.open_mainfile(filepath=str(fixture))
 s=bpy.context.scene
 assert all(l.filepath.startswith("//") and Path(bpy.path.abspath(l.filepath)).exists() for l in bpy.data.libraries)
 for f in range(1,int(head)+1):assert surface(f)==baseline[f]
-assert surface(int(head)+2)[0]<-.0003 and surface(int(head)+6)[0]>0
+if wide:
+    centers=[surface(int(head)+i)[0] for i in range(16)]
+    assert centers.index(min(centers)) in (4,5)
+    assert centers[12]>.0005
+    def half_radius(f):
+        z=surface(f)
+        return max(i/48 for i in range(1,49) if z[1+(i-1)*96]<z[0]/2)
+    assert half_radius(60)<half_radius(63) and .30<=half_radius(64)<=.35
+else:
+    assert surface(int(head)+2)[0]<-.0003 and surface(int(head)+6)[0]>0
 assert surface(75)==baseline[75]
 s.render.resolution_percentage=1;bpy.ops.render.render();s.render.resolution_percentage=100
 times={}
@@ -86,5 +119,6 @@ for f in [int(head)+2,18,48]+[f for f in range(1,76) if f not in (int(head)+2,18
     start=time.perf_counter();bpy.ops.render.render(write_still=True);times[f]=time.perf_counter()-start
     assert times[f]<5,(f,times[f])
 (out/"verification.json").write_text(json.dumps(dict(waveform=marks,transmit_matches_through=head,peak_frame_seconds=max(times.values())),indent=2))
+
 
 
