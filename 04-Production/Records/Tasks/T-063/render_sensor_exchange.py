@@ -9,11 +9,11 @@ import bpy
 native = Path(bpy.data.filepath)
 shot = native.parent.parent
 s02 = native.stem == "S01-S02_sensor-exchange_v032"
-assert s02 or native.stem == "S04_sensor-exchange_v050"
+assert s02 or native.stem in {"S04_sensor-exchange_v050", "S04_wave-and-camera_v051"}
 out = shot / "Previews" / native.stem
 out.mkdir(exist_ok=True, parents=True)
 first, last = (240,670) if s02 else (1,432)
-bench = (305,344,645,660) if s02 else (80,102,220,285,330,370)
+bench = (305,344,645,660) if s02 else (52,53,80,102,220,285,330,370)
 s = bpy.context.scene
 times = {}
 timings = out / "times.json"
@@ -66,4 +66,5 @@ if s02:
     bpy.app.timers.register(run,first_interval=1)
 else:
     run()
+
 

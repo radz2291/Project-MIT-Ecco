@@ -1,0 +1,10 @@
+# S04 waveform and opening camera correction
+
+Radzi flagged the flatter waveform and a jolt during the opening push-in. The full approved S04 reference is v045. A read-only comparison of v045, the straight-sub v049, and sensor integration v050 traced the waveform difference to the transverse and up vectors recalculated for the corrected mounting in v046. V049 and v050 carry the same altered waveform plane. The shot-specific settings and return timing survived, while the changed projection flattened the visible wave crests. The [frame 220 comparison](S04_waveform_comparison_f0220.png) shows the long return in all three renders.
+
+The [v051 scene](../../../Shots/S04/Scenes/S04_wave-and-camera_v051.blend) restores the two v045 crest axes on both fields, using the current port, beam direction and casing contact. The reopened field geometry matched v045 within 0.000056 mm across nine sampled send and receive frames. The active sensor has its four send/receive modifiers.
+
+The v050 preview contains 432 consecutive native frames at 24 fps. The scene itself resets its vertical camera shift from 0.04232 at frame 52 to zero at frame 53, corresponding to 2.167 s in the video. That key also occurs in v045. V051 releases the shift smoothly over frames 38–62 while retaining the existing camera travel and sensor timing. In a 240 × 135 downsample of the PNG sequence, mean absolute RGB change for 51→52, 52→53, and 53→54 previously jumped from 8.908 to 13.925 to 7.842. The new values are 8.636, 7.860 and 7.137. [Native verification](../../../Shots/S04/Notes/v051-wave-camera-checks.json).
+
+[Open the S04 camera preview](../../../Shots/S04/Previews/S04_wave-and-camera_v051.mp4). Editable native and preview remain local. Off-machine media backup is unverified.
+All 432 frames were freshly rendered and decoded at 24 fps. Presentation timestamps are consecutive. Frames 25–62 each have a distinct decoded checksum. The slowest accepted frame took 2.87 seconds. [Render verification](../../../Shots/S04/Notes/v051-render-checks.json).

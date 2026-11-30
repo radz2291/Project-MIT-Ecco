@@ -1,0 +1,10 @@
+{
+  "filename": "S04_wave-and-camera_v051.mp4",
+  "sha256": "10a02783607fb9c7bd71bfa40b7eb39f0a2f3bc766847a39564aa9ccc2dac423",
+  "fps": 24,
+  "decoded_frames": 432,
+  "consecutive_pts": true,
+  "unique_frames_25_to_62": 38,
+  "individually_rendered_frames": 432,
+  "peak_render_seconds": 2.86754230002407
+}
