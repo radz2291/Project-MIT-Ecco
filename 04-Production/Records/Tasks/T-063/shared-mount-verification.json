@@ -1,0 +1,182 @@
+{
+  "source_hashes": {
+    "Shared\\Assets\\Hardware\\BHA\\BHA_film_v008.blend": "acabc3ba086d6417b9be15f8731ee07c10b7c2221d553ee7004517b78fb8a7fa",
+    "Shared\\Assets\\Hardware\\BHA\\Dependencies\\BHA_core_satin_v001.blend": "8c135e5d7aaf0b8bbffd2b9ef67eef620bd9b7e9ed97757c63bc1898be6c010c",
+    "Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend": "3d9dd35fcb42e320c9a90b447f473ff6bb9b87de7a86afb2422935d6148e5fc5"
+  },
+  "output_hashes": {
+    "Shared\\Assets\\Hardware\\BHA\\BHA_film_v009_ecco063.blend": "0d75d4a393649dd0adafc8a9e0852699e57d1ec2fc1cad24d913748c6ca0ada5",
+    "Shared\\Assets\\Hardware\\BHA\\Dependencies\\BHA_core_satin_v002_ecco063.blend": "0b28552d8ec23b2604f2f64874eb73d9c34fb4114c248563281a8c4f758c514f"
+  },
+  "mount_matrix_bha_local": [
+    [
+      -1.0,
+      -3.1329523864087605e-08,
+      -8.161620002056225e-08,
+      2.4000000953674316
+    ],
+    [
+      3.1329523864087605e-08,
+      0.7431451082229614,
+      -0.6691307425498962,
+      -3.7595430768533333e-08
+    ],
+    [
+      8.161620002056225e-08,
+      -0.6691307425498962,
+      -0.7431447505950928,
+      -9.793944144576017e-08
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "local_axis_convention": "Positive X points downhole toward the bit.",
+  "sensor_cap_x_m": {
+    "before": 0.7299999594688416,
+    "after": 1.6700000762939453
+  },
+  "swept_pad_band_x_m": {
+    "before": [
+      1.0,
+      1.35
+    ],
+    "after": [
+      1.05,
+      1.4
+    ]
+  },
+  "ecco_objects_moved": [
+    "ECCO_FILM_LINK",
+    "ECCO_HOUSING_SOURCE_MESH",
+    "ECCO_ROOT",
+    "ECCO_ROTATION_X",
+    "ECCO_SENSOR_REF_01",
+    "ECCO_SENSOR_REF_02",
+    "ECCO_SENSOR_REF_03",
+    "ECCO_SENSOR_PLANE_PROVISIONAL",
+    "ECCO_CUTTER_PREVIEW_ONLY",
+    "TEMP | Service port 3 | removable metal plug",
+    "TEMP | Service port 2 | removable metal plug",
+    "TEMP | Service port 1 | removable metal plug",
+    "TEMP | Service cover 3 | removable fitted plate",
+    "TEMP | Service cover 2 | removable fitted plate",
+    "TEMP | Service cover 1 | removable fitted plate",
+    "TEMP | Imaging port 3 | removable acoustic cap",
+    "TEMP | Imaging port 2 | removable acoustic cap",
+    "TEMP | Imaging port 1 | removable acoustic cap"
+  ],
+  "unmoved_instance_count": 131,
+  "source_mesh_hashes_matched": true,
+  "connection_surfaces_before": {
+    "ECCO_HOUSING_SOURCE_MESH": {
+      "ends": [
+        0.0,
+        2.4000000953674316
+      ],
+      "end_radii": [
+        [
+          0.03949999809265137,
+          0.061750009655952454
+        ],
+        [
+          0.08728709816932678,
+          0.10378282517194748
+        ]
+      ],
+      "swept_band_peak_radius": 0.15240007638931274
+    },
+    "UPHOLE_ADAPTER": {
+      "ends": [
+        -0.11999999731779099,
+        0.0
+      ],
+      "end_radii": [
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ],
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ]
+      ]
+    },
+    "DOWNHOLE_ADAPTER": {
+      "ends": [
+        2.4000000953674316,
+        2.5199999809265137
+      ],
+      "end_radii": [
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ],
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ]
+      ]
+    }
+  },
+  "connection_surfaces_after": {
+    "ECCO_HOUSING_SOURCE_MESH": {
+      "ends": [
+        -1.6004513270218013e-08,
+        2.4000000953674316
+      ],
+      "end_radii": [
+        [
+          0.08728683739900589,
+          0.10378310084342957
+        ],
+        [
+          0.03949989750981331,
+          0.06175011396408081
+        ]
+      ],
+      "swept_band_peak_radius": 0.1524001508951187
+    },
+    "UPHOLE_ADAPTER": {
+      "ends": [
+        -0.11999999731779099,
+        0.0
+      ],
+      "end_radii": [
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ],
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ]
+      ]
+    },
+    "DOWNHOLE_ADAPTER": {
+      "ends": [
+        2.4000000953674316,
+        2.5199999809265137
+      ],
+      "end_radii": [
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ],
+        [
+          0.03571875020861626,
+          0.10199999809265137
+        ]
+      ]
+    }
+  },
+  "connection_limit": "Both housing end planes meet their original adapter planes. Different source-end radii exchange sides. Visual mounting only.",
+  "resolved_relative_libraries": {
+    "//Dependencies\\BHA_core_satin_v002_ecco063.blend": "Shared\\Assets\\Hardware\\BHA\\Dependencies\\BHA_core_satin_v002_ecco063.blend",
+    "//..\\ECCO\\ECCO_film_v003.blend": "Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "//..\\ECCO\\Dependencies\\Satin_finish_v001.blend": "Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend"
+  }
+}

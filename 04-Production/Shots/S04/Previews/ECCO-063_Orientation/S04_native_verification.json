@@ -1,0 +1,115 @@
+{
+  "source": "Shots\\S04\\Scenes\\S04_connected-decay_v045.blend",
+  "output": "Shots\\S04\\Scenes\\S04_corrected-ecco-orientation_v046.blend",
+  "source_sha256": "fec45c9631d202ce088f77e2e7b3f023dc6c1ecc945e549f38a25346ede56262",
+  "mounting_asset": "BHA_film_v009_ecco063.blend",
+  "mounting_transform": [
+    [
+      -1.0,
+      -7.775355470585055e-08,
+      -1.3317529123924032e-07,
+      2.4000000953674316
+    ],
+    [
+      3.1329523864087605e-08,
+      0.7431450486183167,
+      -0.6691305637359619,
+      -3.7595430768533333e-08
+    ],
+    [
+      1.5099580252808664e-07,
+      -0.6691307425498962,
+      -0.7431448698043823,
+      -9.793944144576017e-08
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "assembly_translation_along_casing_m": -0.940000057220459,
+  "cap_transition": [
+    "TEMP | Imaging port 1 | removable acoustic cap",
+    "TEMP | Imaging port 3 | removable acoustic cap"
+  ],
+  "routes": [
+    {
+      "field": "Supported | shared v021 waveform",
+      "launch_frame": 73,
+      "corrected_cap": "TEMP | Imaging port 3 | removable acoustic cap",
+      "source": [
+        -0.31999993324279785,
+        0.10180613398551941,
+        0.08244100958108902
+      ],
+      "contact": [
+        -0.31999993324279785,
+        0.12345647066831589,
+        0.09997309744358063
+      ],
+      "gap_mm": 27.858772000962592,
+      "cap_source_change_mm": 6.006850114687196e-05,
+      "steel_contact_change_mm": 1.666000468656264e-05
+    },
+    {
+      "field": "Reduced support | shared v021 waveform",
+      "launch_frame": 185,
+      "corrected_cap": "TEMP | Imaging port 3 | removable acoustic cap",
+      "source": [
+        -1.5,
+        0.10180613398551941,
+        0.08244100213050842
+      ],
+      "contact": [
+        -1.5,
+        0.12345647066831589,
+        0.09997308999300003
+      ],
+      "gap_mm": 27.858772000962592,
+      "cap_source_change_mm": 5.3726900748371914e-05,
+      "steel_contact_change_mm": 1.0536712127723508e-05
+    }
+  ],
+  "camera_and_acquisition_match_frames": [
+    1,
+    432
+  ],
+  "original_wave_timing_match_samples": [
+    82,
+    194,
+    220
+  ],
+  "maximum_adapter_extension_bit_transform_error_m": 0.0,
+  "physical_effect_geometry_samples": [
+    1,
+    24,
+    63,
+    73,
+    82,
+    96,
+    140,
+    175,
+    185,
+    194,
+    220,
+    261,
+    320,
+    350,
+    402
+  ],
+  "relative_libraries": {
+    "Acoustics_v003.blend": "//..\\..\\..\\Shared\\Archive\\2026-10-31\\Assets\\Acoustics\\Acoustics_v003.blend",
+    "BHA_core_satin_v001.blend": "//..\\..\\..\\Shared\\Assets\\Hardware\\BHA\\Dependencies\\BHA_core_satin_v001.blend",
+    "BHA_core_satin_v002_ecco063.blend": "//..\\..\\..\\Shared\\Assets\\Hardware\\BHA\\Dependencies\\BHA_core_satin_v002_ecco063.blend",
+    "BHA_film_v006.blend.001": "//..\\..\\..\\Shared\\Archive\\2026-10-31\\Assets\\BHA\\BHA_film_v006.blend",
+    "BHA_film_v008.blend": "//..\\..\\..\\Shared\\Assets\\Hardware\\BHA\\BHA_film_v008.blend",
+    "CasedHole_v002.blend": "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\Dependencies\\CasedHole_v002.blend",
+    "ECCO_film_v003.blend": "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "Formation_cased-section_v002.blend": "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\Dependencies\\Formation_cased-section_v002.blend",
+    "Satin_finish_v001.blend": "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend",
+    "Waveform_shared_v021.blend": "//..\\..\\..\\Shared\\Assets\\Effects\\Waveform\\Waveform_shared_v021.blend",
+    "World_environment_v009.blend": "//..\\..\\..\\Shared\\Archive\\2026-10-31\\Assets\\WellAssembly\\World_environment_v009.blend"
+  }
+}

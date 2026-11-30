@@ -1,0 +1,384 @@
+{
+  "source": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S01-S02\\Scenes\\S01-S02_production_v027_clean.blend",
+  "source_sha256": "e09bc5fe622303b00caa0e69cbb58ec63188d58614969bfdcb6724f5690afa9b",
+  "candidate": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S01-S02\\Scenes\\S01-S02_orientation_ecco063_v028.blend",
+  "shared": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shared\\Assets\\Hardware\\BHA\\BHA_film_v009_ecco063.blend",
+  "lift_begin": 241,
+  "lift_end": 283,
+  "lift_m": 0.94000244140625,
+  "camera_and_lens_unchanged_at_sample_frames": true,
+  "string_follows_existing_driver": true,
+  "cap_measured_in_scene": [
+    {
+      "frame": 1,
+      "surface_side_adapter_z": -728.739990234375,
+      "depth_side_adapter_z": -731.260009765625,
+      "tool_center_z": -730.0,
+      "sensor_face": [
+        0.04694603756070137,
+        -0.12229905277490616,
+        -730.469970703125
+      ],
+      "lift_m": 0.0,
+      "string_shift_m": 0.0
+    },
+    {
+      "frame": 180,
+      "surface_side_adapter_z": -728.739990234375,
+      "depth_side_adapter_z": -731.260009765625,
+      "tool_center_z": -730.0,
+      "sensor_face": [
+        0.04694603756070137,
+        -0.12229905277490616,
+        -730.469970703125
+      ],
+      "lift_m": 0.0,
+      "string_shift_m": 0.0
+    },
+    {
+      "frame": 215,
+      "surface_side_adapter_z": -728.739990234375,
+      "depth_side_adapter_z": -731.260009765625,
+      "tool_center_z": -730.0,
+      "sensor_face": [
+        0.04694603756070137,
+        -0.12229905277490616,
+        -730.469970703125
+      ],
+      "lift_m": 0.0,
+      "string_shift_m": 0.0
+    },
+    {
+      "frame": 238,
+      "surface_side_adapter_z": -728.739990234375,
+      "depth_side_adapter_z": -731.260009765625,
+      "tool_center_z": -730.0,
+      "sensor_face": [
+        0.04694603756070137,
+        -0.12229905277490616,
+        -730.469970703125
+      ],
+      "lift_m": 0.0,
+      "string_shift_m": 0.0
+    },
+    {
+      "frame": 240,
+      "surface_side_adapter_z": -728.739990234375,
+      "depth_side_adapter_z": -731.260009765625,
+      "tool_center_z": -730.0,
+      "sensor_face": [
+        0.04694603756070137,
+        -0.12229905277490616,
+        -730.469970703125
+      ],
+      "lift_m": 0.0,
+      "string_shift_m": 0.0
+    },
+    {
+      "frame": 241,
+      "surface_side_adapter_z": -728.739990234375,
+      "depth_side_adapter_z": -731.260009765625,
+      "tool_center_z": -730.0,
+      "sensor_face": [
+        0.04694603756070137,
+        -0.12229905277490616,
+        -730.469970703125
+      ],
+      "lift_m": 0.0,
+      "string_shift_m": 0.0
+    },
+    {
+      "frame": 260,
+      "surface_side_adapter_z": -728.3369140625,
+      "depth_side_adapter_z": -730.85693359375,
+      "tool_center_z": -729.596923828125,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -730.06689453125
+      ],
+      "lift_m": 0.403076171875,
+      "string_shift_m": 0.403076171875
+    },
+    {
+      "frame": 282,
+      "surface_side_adapter_z": -727.8015747070312,
+      "depth_side_adapter_z": -730.3215942382812,
+      "tool_center_z": -729.0615844726562,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -729.5315551757812
+      ],
+      "lift_m": 0.93841552734375,
+      "string_shift_m": 0.93841552734375
+    },
+    {
+      "frame": 283,
+      "surface_side_adapter_z": -727.7999877929688,
+      "depth_side_adapter_z": -730.3200073242188,
+      "tool_center_z": -729.0599975585938,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -729.5299682617188
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625
+    },
+    {
+      "frame": 295,
+      "surface_side_adapter_z": -727.7999877929688,
+      "depth_side_adapter_z": -730.3200073242188,
+      "tool_center_z": -729.0599975585938,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -729.5299682617188
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625
+    },
+    {
+      "frame": 300,
+      "surface_side_adapter_z": -727.7999877929688,
+      "depth_side_adapter_z": -730.3200073242188,
+      "tool_center_z": -729.0599975585938,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -729.5299682617188
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625,
+      "cap_displacement_from_original_acquisition_m": 3.668985441996196e-08,
+      "wave_origin_to_cap_face_m": 1.2731557704981462e-07
+    },
+    {
+      "frame": 305,
+      "surface_side_adapter_z": -727.7999877929688,
+      "depth_side_adapter_z": -730.3200073242188,
+      "tool_center_z": -729.0599975585938,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -729.5299682617188
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625
+    },
+    {
+      "frame": 313,
+      "surface_side_adapter_z": -727.7999877929688,
+      "depth_side_adapter_z": -730.3200073242188,
+      "tool_center_z": -729.0599975585938,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -729.5299682617188
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625
+    },
+    {
+      "frame": 333,
+      "surface_side_adapter_z": -727.7999877929688,
+      "depth_side_adapter_z": -730.3200073242188,
+      "tool_center_z": -729.0599975585938,
+      "sensor_face": [
+        0.04694603383541107,
+        -0.12229905277490616,
+        -729.5299682617188
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625
+    },
+    {
+      "frame": 360,
+      "surface_side_adapter_z": -727.8005981445312,
+      "depth_side_adapter_z": -730.3206176757812,
+      "tool_center_z": -729.0606079101562,
+      "sensor_face": [
+        0.0217131394892931,
+        -0.1291879564523697,
+        -729.5305786132812
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625,
+      "cap_displacement_from_original_acquisition_m": 5.0669426131007984e-08,
+      "wave_origin_to_cap_face_m": 1.441956850361966e-07
+    },
+    {
+      "frame": 420,
+      "surface_side_adapter_z": -727.8011474609375,
+      "depth_side_adapter_z": -730.3211669921875,
+      "tool_center_z": -729.0611572265625,
+      "sensor_face": [
+        -0.004385046195238829,
+        -0.13092660903930664,
+        -729.5311279296875
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625,
+      "cap_displacement_from_original_acquisition_m": 1.3739533363988062e-07,
+      "wave_origin_to_cap_face_m": 1.8341380811672886e-07
+    },
+    {
+      "frame": 480,
+      "surface_side_adapter_z": -727.8018798828125,
+      "depth_side_adapter_z": -730.3218994140625,
+      "tool_center_z": -729.0618896484375,
+      "sensor_face": [
+        -0.036640800535678864,
+        -0.12577156722545624,
+        -729.5318603515625
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625,
+      "cap_displacement_from_original_acquisition_m": 1.1638178938488147e-07,
+      "wave_origin_to_cap_face_m": 1.744136200952474e-07
+    },
+    {
+      "frame": 540,
+      "surface_side_adapter_z": -727.8026123046875,
+      "depth_side_adapter_z": -730.3226318359375,
+      "tool_center_z": -729.0626220703125,
+      "sensor_face": [
+        -0.066617950797081,
+        -0.1127963438630104,
+        -729.5325927734375
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625,
+      "cap_displacement_from_original_acquisition_m": 6.143906154658885e-08,
+      "wave_origin_to_cap_face_m": 6.103543455474424e-05
+    },
+    {
+      "frame": 600,
+      "surface_side_adapter_z": -727.802978515625,
+      "depth_side_adapter_z": -730.322998046875,
+      "tool_center_z": -729.06298828125,
+      "sensor_face": [
+        -0.07964211702346802,
+        -0.10401038080453873,
+        -729.532958984375
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625,
+      "cap_displacement_from_original_acquisition_m": 8.059035112255788e-08,
+      "wave_origin_to_cap_face_m": 6.10353040427101e-05
+    },
+    {
+      "frame": 670,
+      "surface_side_adapter_z": -727.802978515625,
+      "depth_side_adapter_z": -730.322998046875,
+      "tool_center_z": -729.06298828125,
+      "sensor_face": [
+        -0.07964211702346802,
+        -0.10401038080453873,
+        -729.532958984375
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625
+    },
+    {
+      "frame": 756,
+      "surface_side_adapter_z": -727.802978515625,
+      "depth_side_adapter_z": -730.322998046875,
+      "tool_center_z": -729.06298828125,
+      "sensor_face": [
+        -0.07964211702346802,
+        -0.10401038080453873,
+        -729.532958984375
+      ],
+      "lift_m": 0.94000244140625,
+      "string_shift_m": 0.94000244140625
+    }
+  ],
+  "native_reopened": true,
+  "missing_libraries": [],
+  "still_exports": [
+    {
+      "frame": 238,
+      "path": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S01-S02\\Previews\\ECCO-063_Orientation_v028\\01_S01_oriented_tool_f0238.png",
+      "seconds": 2.3984672999940813,
+      "projection": {
+        "TEMP | Imaging port 2 | removable acoustic cap": [
+          0.5021493434906006,
+          0.3861601650714874,
+          24.62868309020996
+        ],
+        "UPHOLE_ADAPTER": [
+          0.4999999403953552,
+          0.801992654800415,
+          24.71454620361328
+        ],
+        "DOWNHOLE_ADAPTER": [
+          0.49999988079071045,
+          0.1987907737493515,
+          24.778825759887695
+        ],
+        "short swept pad center axis": [
+          0.4999999403953552,
+          0.4940081834793091,
+          24.747323989868164
+        ]
+      }
+    },
+    {
+      "frame": 313,
+      "path": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S01-S02\\Previews\\ECCO-063_Orientation_v028\\02_S02_outgoing_f0313.png",
+      "seconds": 1.1714803000213578,
+      "projection": {
+        "TEMP | Imaging port 2 | removable acoustic cap": [
+          0.6396968364715576,
+          0.5226629376411438,
+          0.25875324010849
+        ],
+        "UPHOLE_ADAPTER": [
+          36.64295959472656,
+          870.8134765625,
+          0.011672966182231903
+        ],
+        "DOWNHOLE_ADAPTER": [
+          1.4179617166519165,
+          -9.371023178100586,
+          0.45959505438804626
+        ],
+        "short swept pad center axis": [
+          2.2572884559631348,
+          11.601593971252441,
+          0.24008187651634216
+        ]
+      }
+    },
+    {
+      "frame": 333,
+      "path": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S01-S02\\Previews\\ECCO-063_Orientation_v028\\03_S02_wall_and_echo_f0333.png",
+      "seconds": 1.2403286999906413,
+      "projection": {
+        "TEMP | Imaging port 2 | removable acoustic cap": [
+          0.6396968364715576,
+          0.5226629376411438,
+          0.25875324010849
+        ],
+        "UPHOLE_ADAPTER": [
+          36.64295959472656,
+          870.8134765625,
+          0.011672966182231903
+        ],
+        "DOWNHOLE_ADAPTER": [
+          1.4179617166519165,
+          -9.371023178100586,
+          0.45959505438804626
+        ],
+        "short swept pad center axis": [
+          2.2572884559631348,
+          11.601593971252441,
+          0.24008187651634216
+        ]
+      }
+    }
+  ],
+  "still_export_mode": "Workbench 960x540, 8x AA; source-playblast pixel guides are viewport overlays"
+}

@@ -1,0 +1,18 @@
+{
+  "scene": "Shots/S03/Scenes/S03_restored-interior-labels_v040.blend",
+  "wire_object": "BHA wireframe | orbit only",
+  "wire_source_metadata": "Shared/Assets/Hardware/BHA/BHA_film_v008.blend",
+  "wire_visibility_samples": {
+    "hidden_frame": 269,
+    "visible_frames": [270, 300, 330, 380, 420, 442]
+  },
+  "coordinate_method": "Register the shared BHA to the wire's unchanged downhole bit tip at the native source axial scale. The source BHA's positive X maps to the wire's negative Z. Count all curve points and splines intersecting the complete source ECCO housing interval.",
+  "source_bha_bit_tip_x_m": 3.2249999,
+  "source_ecco_housing_x_interval_m": [0.0, 2.4000001],
+  "scene_wire_bit_tip_z_m": -3.13993764,
+  "scene_ecco_housing_z_interval_m": [-2.31493783, 0.08506227],
+  "scene_wall_z_interval_m": [-2.51993775, 2.34004927],
+  "intersecting_wire_splines": 0,
+  "wire_points_in_housing_interval": 0,
+  "decision": "The retained visible wire is the exposed bit and surface-side string. The already clipped housing and sensor pad section contributes no curves to the current S03. Retain the native scene and its data graphics."
+}

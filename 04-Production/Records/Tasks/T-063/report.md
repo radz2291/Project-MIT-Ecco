@@ -47,3 +47,19 @@ The Shot Book Page read returned metadata and empty slide content. Supplied slid
 
 BLEND and shared binaries remain local-only with no verified off-machine backup. Selected PNGs, scripts and records are eligible for repository synchronization. Only Radzi accepts the stills. The overall Gate 1 remains open for the separate audit and review.
 
+## Orientation corrections and still review
+
+Radzi authorized parallel execution of the four identified orientation corrections and requested stills for review on 30 November 2026. The baseline commit is `d28276699b62dd6ab1e92384d0643d62787712ff`. [Annotated proof sheet](ECCO-063_orientation-stills.png).
+
+| Scene | Saved candidate and review evidence |
+| --- | --- |
+| S01 and S02 | `Shots/S01-S02/Scenes/S01-S02_orientation_ecco063_v028.blend`, based on the v027 clean native. The S01 assembly retains its depth. In the S02 approach, the connected assembly lifts 0.94 m over frames 241–283 to bring the remounted port back to its original acquisition position. Six pulse routes and wall data, camera samples and timing were checked. Proof frames 238, 313 and 333. [Native check](s01-s02-orientation-verification.json) · [Still timings](s01-s02-orientation-render.json) |
+| S03 | The wireframe exposes bit and string only. The ECCO tool and pads are clipped inside the data view. [Native audit](s03-orientation-audit.json) |
+| S04 | `Shots/S04/Scenes/S04_corrected-ecco-orientation_v046.blend`, based on v045. The linked core uses the corrected mounting. Shot-local transparent edges follow the tool. The connected assembly shifts 0.94 m along the casing and both original wall targets register with the corrected visible cap. Proof frames 1, 80 and 215. [Native check](../../../Shots/S04/Previews/ECCO-063_Orientation/S04_native_verification.json) · [Still timings](../../../Shots/S04/Previews/ECCO-063_Orientation/S04_still_render_evidence.json) |
+| S05 | `Shots/S05/Scenes/S05_corrected-orientation_v030.blend`, based on v029. The still shows native frame 205 at `01:01:11:11` with a wider verification camera. The nine cuttings advance uphole at every native frame step. Seventy wisp paths and the amber volume follow the corrected body. Wisps fade before reaching the fixed bit. Eight sampled frames in the source cut had zero tested wisp or cutting mesh intersections with the tool and positive sampled clearance from the wall. [Native and still checks](../../../Shots/S05/Notes/v030-orientation.json) |
+| S06, S07 and logo | S06 already places the sensor pads lower on its vertical axis. S07 is a free-space hero and the logo contains no tool. |
+
+Shared source: `Shared/Assets/Hardware/BHA/BHA_film_v009_ecco063.blend` with `Dependencies/BHA_core_satin_v002_ecco063.blend`. Eighteen ECCO instances move together, and 131 surrounding instances keep their baseline transforms in the master. The swapped body ends meet the adapter planes in the visual model. Mechanical mating and flow physics remain illustrative. [Shared verification and hashes](shared-mount-verification.json).
+
+The original scenes, scope of the drumhead study above, and Radzi's Timeline 1 are preserved. The proof sheet annotates rendered PNGs. Native placements and sampled trajectories supply the evidence for direction. Retained still render-to-file times are below 2.5 seconds at 960 × 540. Full sequence playback and S05 subframe clearance were not reviewed. All candidates reopened with resolved relative libraries. BLENDs remain local on DESKTOP-5HC7EQV with off-machine backup unverified.
+

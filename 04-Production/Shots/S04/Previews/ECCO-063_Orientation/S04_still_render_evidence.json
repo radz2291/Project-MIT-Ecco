@@ -1,0 +1,30 @@
+{
+  "cold_shader_start_seconds": 2.4526101000374183,
+  "maximum_allowed_seconds_exclusive": 5,
+  "output": [
+    {
+      "frame": 1,
+      "path": "S04_opening_corrected_f0001.png",
+      "width": 960,
+      "height": 540,
+      "eevee_render_samples": 8,
+      "seconds_render_to_png": 1.7107490000198595
+    },
+    {
+      "frame": 80,
+      "path": "S04_supported_send_f0080.png",
+      "width": 960,
+      "height": 540,
+      "eevee_render_samples": 8,
+      "seconds_render_to_png": 1.5850019000354223
+    },
+    {
+      "frame": 215,
+      "path": "S04_reduced_support_return_f0215.png",
+      "width": 960,
+      "height": 540,
+      "eevee_render_samples": 8,
+      "seconds_render_to_png": 1.219610299973283
+    }
+  ]
+}
