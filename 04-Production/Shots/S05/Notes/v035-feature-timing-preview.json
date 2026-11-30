@@ -1,0 +1,27 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_feature-timing_v035.mp4",
+  "preview_sha256": "f4feb983ef026c3c7708cad8d969f645deb6f3e867a1ba37020fcc08511145f8",
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "duration_s": 18,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "backend": "EEVEE Vulkan",
+  "samples": 4,
+  "new_frames": 184,
+  "reused_frames": 248,
+  "new_render_total_seconds": 113.17276720015798,
+  "new_render_mean_seconds": 0.6150693869573803,
+  "new_render_max_seconds": 0.7374431000207551,
+  "benchmark_seconds": {
+    "65": 1.1096244999789633,
+    "109": 0.6846444000257179,
+    "229": 0.7071935000130907,
+    "354": 0.6699435000191443,
+    "413": 0.7309113999945112
+  },
+  "renderer_setup_seconds": 2.01939269999275
+}

@@ -1,0 +1,33 @@
+{
+  "source": "S05_straight-sub_hydraulics_v034.blend",
+  "source_sha256": "3cda67da7f507b1e8b18bd3cf917895cd817246aeaeba52b4858932c7e3aa5b4",
+  "native": "S05_feature-timing_v035.blend",
+  "native_sha256": "2ec299c443f23ea7dd38f04bf995744e1d18c95f2bfc8f50910b894176d05ec7",
+  "tool_feature_ranges_seconds": {
+    "A": [
+      0,
+      6
+    ],
+    "B": [
+      6,
+      13
+    ],
+    "C": [
+      13,
+      18
+    ]
+  },
+  "frames_at_unchanged_B_rate": [
+    145,
+    313
+  ],
+  "last_source_frame": 416,
+  "minimum_maximum_source_frame_steps": [
+    0.7391304347825951,
+    1.117647058823536
+  ],
+  "retimed_channels": 141,
+  "max_evaluated_delta": 0.0,
+  "newly_sampled_effect_mesh_checks": 13896,
+  "minimum_sampled_wall_margin_m": 0.003959864377975464
+}
