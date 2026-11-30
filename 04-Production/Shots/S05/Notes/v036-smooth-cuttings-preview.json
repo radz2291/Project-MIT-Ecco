@@ -1,0 +1,25 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_smooth-cuttings_v036.mp4",
+  "preview_sha256": "a5cb6f23e74b482db1aef89ff917d764489019065a95b97260e3648e1c3edfe3",
+  "native_sha256": "84d3dbeb2f1a9aef9c68e590ccabb05d05f30454424abfe38ad5a7ee36098db0",
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "duration_s": 18,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "backend": "EEVEE Vulkan",
+  "samples": 4,
+  "new_frames": 150,
+  "reused_frames": 282,
+  "new_render_total_seconds": 92.97029030043632,
+  "new_render_mean_seconds": 0.6198019353362422,
+  "new_render_max_seconds": 0.7409399000462145,
+  "benchmark_seconds": {
+    "2": 0.9903894999879412,
+    "18": 0.7078077000332996,
+    "197": 0.6453233999782242
+  }
+}
