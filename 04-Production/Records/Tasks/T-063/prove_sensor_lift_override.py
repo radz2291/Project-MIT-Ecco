@@ -7,8 +7,9 @@ from pathlib import Path
 
 source = Path(bpy.data.filepath)
 soft_v1 = source.name == "SensorFace_exchange_v001.blend"
-control, baseline, ratio = ("Peak scale m", .0035, .60) if soft_v1 else ("Lift mm", .72, 2.)
-out = source.parent / ("Soft-60pct" if soft_v1 else "Lift-2x")
+half_lift = "--half-lift" in sys.argv
+control, baseline, ratio = ("Peak scale m", .0035, .50 if half_lift else .60) if soft_v1 else ("Lift mm", .72, 2.)
+out = source.parent / (f"Soft-{ratio:.0%}".replace("%", "pct") if soft_v1 else "Lift-2x")
 out.mkdir(exist_ok=True)
 fixture = out / ("SensorFace_soft_v001.blend" if soft_v1 else "SensorFace_lift_1p44mm.blend")
 if fixture.exists():
@@ -53,4 +54,5 @@ for f in [18,28,35]+[i for i in range(1,76) if i not in (18,28,35)]:
     times[f] = time.perf_counter()-start
     assert times[f]<5,(f,times[f])
 (out/"lift-verification.json").write_text(json.dumps(dict(master=master.name, lift_mm=baseline*ratio*(1000 if soft_v1 else 1), baseline_mm=baseline*(1000 if soft_v1 else 1), verified_frames=list(samples), max_seconds=max(times.values())),indent=2))
+
 
