@@ -7,14 +7,16 @@ from math import cos, hypot, pi, sin, tau
 from pathlib import Path
 
 import bpy
+import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 
 base_record = Path(__file__).resolve().parent
-continuous = '--continuous-sub' in sys.argv
-record = base_record.with_name('T-065') if continuous else base_record
+straight = '--straight-sub' in sys.argv
+continuous = straight or '--continuous-sub' in sys.argv
+record = base_record.with_name('T-066' if straight else 'T-065') if continuous else base_record
 record.mkdir(exist_ok=True)
 production = base_record.parents[2]
 bha = production / 'Shared/Assets/Hardware/BHA'
@@ -25,6 +27,9 @@ new_core = bha / 'Dependencies/BHA_core_satin_v003_tapered-adapter.blend'
 if continuous:
     old_master, new_master = new_master, bha / 'BHA_film_v011_continuous-sub.blend'
     old_core, new_core = new_core, bha / 'Dependencies/BHA_core_satin_v004_continuous-sub.blend'
+if straight:
+    old_master, new_master = new_master, bha / 'BHA_film_v012_straight-sub.blend'
+    old_core, new_core = new_core, bha / 'Dependencies/BHA_core_satin_v005_straight-sub.blend'
 part = 'DOWNHOLE_ADAPTER'
 edge = 'DOWNHOLE_ADAPTER design edges v033'
 segments = 64
@@ -113,6 +118,8 @@ if continuous:
     start, end = 2.29, collar_end_x
     profile = [(start, .088), (start + .006, .091), (start + .016, .092),
                (2.40, .097), (2.50, wide - .0008), (2.535, wide), (end, wide)]
+    if straight:
+        profile = [(start, wide - .0015), (start + .003, wide), (end, wide)]
     narrow = profile[0][1]
     neck = [v for v in points(tool, tool_pose) if start <= v.x <= 2.4]
     for vertex in neck:
@@ -183,6 +190,53 @@ def signature(scene, frame):
             *(instance(name)[1] for name in tracked)]
 
 
+def clear_straight_sub(scene):
+    """Keep the existing uphole tracks outside the enlarged S05 exterior."""
+    frame = scene.frame_current
+    world, pose = instance(part, 'S05 Shared BHA v008')
+    limits = [v.z for v in points(world, pose)]
+    parent = scene.objects['S05 corrected hydraulic path placement']
+    local_ends = sorted((parent.matrix_world.inverted() @ Vector((0, 0, z))).z
+                         for z in (min(limits), max(limits)))
+
+    def weight(z, padding):
+        distance = np.maximum(0, np.maximum(local_ends[0] - z, z - local_ends[1]) - padding)
+        t = np.clip(1 - distance / .025, 0, 1)
+        return t * t * (3 - 2 * t)
+
+    effects = bpy.data.collections['S05_v018_ContinuousHydraulics']
+    amended = 0
+    for obj in effects.objects:
+        assert obj.parent == parent
+        if 'Cutting' in obj.name:
+            animation = obj.animation_data
+            curves = animation.action.layers[0].strips[0].channelbag(animation.action_slot).fcurves
+            x, y, z = [next(curve for curve in curves if curve.data_path == 'location' and curve.array_index == axis)
+                       for axis in range(3)]
+            support = max(v.co.length for v in obj.data.vertices)
+            for kx, ky, kz in zip(x.keyframe_points, y.keyframe_points, z.keyframe_points):
+                radius = hypot(kx.co.y, ky.co.y)
+                correction = max(0, wide + support + .002 - radius) * weight(kz.co.y, support + .004)
+                if correction:
+                    kx.co.y *= 1 + correction / radius
+                    ky.co.y *= 1 + correction / radius
+                    amended += 1
+            x.update()
+            y.update()
+        else:
+            for key in obj.data.shape_keys.key_blocks:
+                coords = np.empty((len(key.data), 3), dtype=np.float32)
+                key.data.foreach_get('co', coords.ravel())
+                radius = np.linalg.norm(coords[:, :2], axis=1)
+                correction = np.maximum(0, wide + .002 - radius) * weight(coords[:, 2], .006)
+                if np.any(correction):
+                    coords[:, :2] *= (1 + correction / radius)[:, None]
+                    key.data.foreach_set('co', coords.ravel())
+                    amended += 1
+    scene.frame_set(frame)
+    return amended
+
+
 def hydraulic_clearance(scene, frames):
     effects = bpy.data.collections['S05_v018_ContinuousHydraulics']
     tests = 0
@@ -220,6 +274,12 @@ if continuous:
         'S04': ('S04_tapered-adapter_v047.blend', 'S04_continuous-sub_v048.blend', consumers['S04'][2]),
         'S05': ('S05_tapered-adapter_v031.blend', 'S05_continuous-sub_v032.blend', consumers['S05'][2]),
     }
+if straight:
+    consumers = {
+        'S01-S02': ('S01-S02_continuous-sub_v030.blend', 'S01-S02_straight-sub_v031.blend', consumers['S01-S02'][2]),
+        'S04': ('S04_continuous-sub_v048.blend', 'S04_straight-sub_v049.blend', consumers['S04'][2]),
+        'S05': ('S05_continuous-sub_v032.blend', 'S05_straight-sub_v033.blend', consumers['S05'][2]),
+    }
 for shot, (original, candidate, frames) in consumers.items():
     directory = production / 'Shots' / shot / 'Scenes'
     source, output = directory / original, directory / candidate
@@ -231,6 +291,7 @@ for shot, (original, candidate, frames) in consumers.items():
     else:
         replace_pin(old_master, new_master)
     scene.frame_set(frames[0])
+    changed_paths = clear_straight_sub(scene) if straight and shot == 'S05' else 0
     scene.render.filepath = f'//../Cache/{candidate.removesuffix(".blend")}/{shot}_'
     save_new(output)
     scene = open_file(output)
@@ -258,6 +319,8 @@ for shot, (original, candidate, frames) in consumers.items():
                     'on_screen_bounds': result, 'camera_and_component_transforms_match': True}
     if shot == 'S05':
         checks[shot]['effect_mesh_checks_with_no_overlap'] = hydraulic_clearance(scene, range(3, 334, 10))
+        if straight:
+            checks[shot]['radially_adjusted_cutting_keys_and_wisp_shapes'] = changed_paths
     if shot == 'S04':
         assert len(bpy.data.objects[edge].data.splines) == 6
 

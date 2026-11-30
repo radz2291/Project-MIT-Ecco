@@ -1,0 +1,159 @@
+{
+  "profile_m": [
+    [
+      2.29,
+      0.103275001369809
+    ],
+    [
+      2.293,
+      0.104775001369809
+    ],
+    [
+      2.9000000953674316,
+      0.104775001369809
+    ]
+  ],
+  "bore_radius_m": 0.03571874906564612,
+  "S01-S02": {
+    "source": "S01-S02_continuous-sub_v030.blend",
+    "source_sha256": "568fb9cd826b09dbe522f8d4b5a125e9ebc5dd2e9b03c71f851cf6b1d0bc0b77",
+    "native": "S01-S02_straight-sub_v031.blend",
+    "native_sha256": "c867473a5388f2203218ca8f74df3e52f1db798badbc0e770de7223b3361b1af",
+    "checked_frames": [
+      180,
+      238,
+      240,
+      265,
+      313,
+      333,
+      640,
+      670
+    ],
+    "on_screen_bounds": {
+      "180": [
+        0.4944,
+        0.6046,
+        0.5056,
+        0.6643
+      ],
+      "238": [
+        0.4859,
+        0.7589,
+        0.5141,
+        0.9086
+      ],
+      "240": [
+        0.4859,
+        0.7589,
+        0.5141,
+        0.9086
+      ],
+      "265": [
+        0.5349,
+        0.8628,
+        0.5875,
+        1.1419
+      ],
+      "640": [
+        0.0869,
+        0.8336,
+        0.2897,
+        1.1747
+      ],
+      "670": [
+        0.1169,
+        0.7516,
+        0.2744,
+        0.9789
+      ]
+    },
+    "camera_and_component_transforms_match": true
+  },
+  "S04": {
+    "source": "S04_continuous-sub_v048.blend",
+    "source_sha256": "6eebc1dfc6fde0a592491c49eb1db2709b06621fadc98012bb9a0ed284da1317",
+    "native": "S04_straight-sub_v049.blend",
+    "native_sha256": "544483790589b0a99f21c588117cc582fc3e8c582ccb905ff532abec07b490dd",
+    "checked_frames": [
+      1,
+      80,
+      215,
+      350,
+      380,
+      402
+    ],
+    "on_screen_bounds": {
+      "1": [
+        0.3671,
+        0.9829,
+        0.5261,
+        1.3168
+      ],
+      "350": [
+        0.6545,
+        -0.1277,
+        0.9232,
+        0.3402
+      ],
+      "380": [
+        0.6043,
+        -0.1125,
+        0.911,
+        0.4227
+      ],
+      "402": [
+        0.556,
+        -0.0973,
+        0.8981,
+        0.5002
+      ]
+    },
+    "camera_and_component_transforms_match": true
+  },
+  "S05": {
+    "source": "S05_continuous-sub_v032.blend",
+    "source_sha256": "913652d755925e6bf28551275fee829f71e8d49e7f352893adf8f96fc1db3833",
+    "native": "S05_straight-sub_v033.blend",
+    "native_sha256": "912234929ed28e2d302c200c4680647149b7c80d2ee06cf2fa9c77214c5ae1ce",
+    "checked_frames": [
+      3,
+      10,
+      20,
+      56,
+      110,
+      175,
+      205,
+      270,
+      333
+    ],
+    "on_screen_bounds": {
+      "3": [
+        0.6919,
+        0.7931,
+        1.0276,
+        1.3571
+      ],
+      "10": [
+        0.6945,
+        0.7973,
+        1.0315,
+        1.3637
+      ],
+      "20": [
+        0.7016,
+        0.932,
+        1.0567,
+        1.5577
+      ]
+    },
+    "camera_and_component_transforms_match": true,
+    "effect_mesh_checks_with_no_overlap": 301,
+    "radially_adjusted_cutting_keys_and_wisp_shapes": 111
+  },
+  "shared_file_sha256": {
+    "BHA_core_satin_v004_continuous-sub.blend": "86c0bd6048eb5372688d150bb7f90bd2ce9144c62a76379a79f41a7f85ed656d",
+    "BHA_film_v011_continuous-sub.blend": "cdbf282e226623aaedac48c872f44265bfbb5ccbb5460a142b1355b91a5dfad7",
+    "BHA_core_satin_v005_straight-sub.blend": "16074559bf9fa2343db7445c3e554d7e7ede9dfc17a1ae141285e322f70ac770",
+    "BHA_film_v012_straight-sub.blend": "673ac35576756353c666f168f8a4a2534437ada78b3ac039a46f1159c7d8bb5b"
+  }
+}
