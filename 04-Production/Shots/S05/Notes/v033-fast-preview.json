@@ -1,0 +1,56 @@
+{
+  "output": "S05_straight-sub_v033_fast.mp4",
+  "sha256": "5c2056bd5b7c08a678c5b58452b28a6eff1d74a3bd815807b1b4f89fb574b5c0",
+  "profile": {
+    "source": "S05_straight-sub_v033.blend",
+    "native_sha256": "912234929ed28e2d302c200c4680647149b7c80d2ee06cf2fa9c77214c5ae1ce",
+    "engine": "BLENDER_EEVEE",
+    "backend": "Vulkan",
+    "resolution": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "samples": 4,
+    "ray_tracing": false,
+    "compositing": false
+  },
+  "codec": "H.264, yuv420p, CRF 17",
+  "duration_seconds": 18,
+  "decoded_frames": 432,
+  "distinct_decoded_images": 432,
+  "audio_streams": 0,
+  "benchmark_frames": {
+    "1": 1.9727730000158772,
+    "25": 0.8644591000047512,
+    "50": 0.7285370000172406,
+    "72": 0.676132199994754,
+    "96": 0.7174819000065327,
+    "120": 0.7858538999571465,
+    "144": 0.7141048000194132,
+    "165": 0.6901112000341527,
+    "185": 0.7258154000155628,
+    "205": 0.6745523000136018,
+    "222": 0.7318384000100195,
+    "246": 0.7835360000026412,
+    "270": 0.7863232999807224,
+    "300": 0.7406951999873854,
+    "330": 0.8433828999986872,
+    "360": 0.7884630999760702,
+    "390": 0.689842099964153,
+    "416": 0.6980729999486357,
+    "432": 0.6849516999791376
+  },
+  "maximum_benchmark_seconds": 1.9727730000158772,
+  "render_mean_seconds": 0.6454537335649312,
+  "render_maximum_seconds": 0.8660584000172094,
+  "render_total_seconds": 278.83601290005026,
+  "renderer_setup_seconds": [
+    2.9244924999657087
+  ],
+  "over_cap_attempts": [],
+  "scope": "Supplemental S05 playback for ECCO-066, requested by Radzi on 2026-11-30.",
+  "camera": "Saved film camera and animation, native frames 1–432.",
+  "preview_path": "04-Production/Shots/S05/Previews/S05_straight-sub_v033_fast.mp4",
+  "media_storage": "Local preview, ignored by Git. Off-machine backup unverified."
+}
