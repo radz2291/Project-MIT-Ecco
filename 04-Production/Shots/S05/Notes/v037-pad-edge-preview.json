@@ -1,0 +1,26 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_pad-edge-cuttings_v037.mp4",
+  "preview_sha256": "97ead499823f5b32180b9fb736ca3257d0ff138bae3d77d870b99987ebbffc85",
+  "native_sha256": "7f4d3996c9799802f43e8cf3132bbb750ee9da00fc2eb42882b1aecd93bc4f96",
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "duration_s": 18,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "backend": "EEVEE Vulkan",
+  "samples": 4,
+  "new_frames": 61,
+  "reused_frames": 371,
+  "new_render_total_seconds": 46.638258099905215,
+  "new_render_mean_seconds": 0.7645616081951675,
+  "new_render_max_seconds": 1.075858199968934,
+  "benchmark_seconds": {
+    "52": 1.2568003999767825,
+    "68": 0.849391600000672,
+    "82": 0.8931243999977596,
+    "112": 0.9893310999614187
+  }
+}
