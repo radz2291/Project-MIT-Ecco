@@ -1,0 +1,69 @@
+{
+  "source": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S01-S02\\Scenes\\S01-S02_production_v027_clean.blend",
+  "source_sha256": "e09bc5fe622303b00caa0e69cbb58ec63188d58614969bfdcb6724f5690afa9b",
+  "proof": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S02\\ECCO-063_Cap-Exchange-Proof_v001\\S02_cap_exchange_proof_v001.blend",
+  "render_engine": "BLENDER_WORKBENCH",
+  "render_size": [
+    960,
+    540
+  ],
+  "rows": [
+    {
+      "frame": 305,
+      "path": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S02\\ECCO-063_Cap-Exchange-Proof_v001\\01_cap_flex_f0305.png",
+      "seconds": 2.2884322999743745,
+      "readouts": {
+        "Send head arrival": 318.0,
+        "Send tail arrival": 327.0,
+        "Return start": 328.0,
+        "Return head arrival": 340.0,
+        "Return tail arrival": 349.0,
+        "Cycle frames": 74.0
+      }
+    },
+    {
+      "frame": 313,
+      "path": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S02\\ECCO-063_Cap-Exchange-Proof_v001\\02_outgoing_f0313.png",
+      "seconds": 0.8871590999769978,
+      "readouts": {
+        "Send head arrival": 318.0,
+        "Send tail arrival": 327.0,
+        "Return start": 328.0,
+        "Return head arrival": 340.0,
+        "Return tail arrival": 349.0,
+        "Cycle frames": 74.0
+      }
+    },
+    {
+      "frame": 333,
+      "path": "C:\\Users\\RZ1\\Desktop\\RZ\\261013-MIT-Ecco\\04-Production\\Shots\\S02\\ECCO-063_Cap-Exchange-Proof_v001\\03_sector_return_f0333.png",
+      "seconds": 0.8614654000266455,
+      "readouts": {
+        "Send head arrival": 318.0,
+        "Send tail arrival": 327.0,
+        "Return start": 328.0,
+        "Return head arrival": 340.0,
+        "Return tail arrival": 349.0,
+        "Cycle frames": 74.0
+      }
+    }
+  ],
+  "controls_unchanged": true,
+  "pulse_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Effects\\Waveform\\Waveform_shared_v021.blend"
+  ],
+  "flex_m": 0.003,
+  "frame_ids": [
+    305,
+    313,
+    333
+  ],
+  "reopened": true,
+  "missing_libraries": [],
+  "linked_controls": [
+    {
+      "name": "WF_MASTER_CONTROLS",
+      "library": "//..\\..\\..\\Shared\\Assets\\Effects\\Waveform\\Waveform_shared_v021.blend"
+    }
+  ]
+}
