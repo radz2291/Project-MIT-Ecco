@@ -1,0 +1,98 @@
+[
+  {
+    "event": 1,
+    "phase": "send",
+    "frame": 313,
+    "center_error_m": 2.3283064365386963e-09,
+    "peak_profile_delta_m": 0.00035254823160357773,
+    "rest_sections": 1198
+  },
+  {
+    "event": 1,
+    "phase": "echo",
+    "frame": 337,
+    "center_error_m": 2.3283064365386963e-09,
+    "peak_profile_delta_m": 0.0003508745867293328,
+    "rest_sections": 1173
+  },
+  {
+    "event": 2,
+    "phase": "send",
+    "frame": 373,
+    "center_error_m": 1.1641532182693481e-09,
+    "peak_profile_delta_m": 0.0003525697684381157,
+    "rest_sections": 1198
+  },
+  {
+    "event": 2,
+    "phase": "echo",
+    "frame": 397,
+    "center_error_m": 1.862645149230957e-09,
+    "peak_profile_delta_m": 0.00035090005258098245,
+    "rest_sections": 1173
+  },
+  {
+    "event": 3,
+    "phase": "send",
+    "frame": 433,
+    "center_error_m": 2.0954757928848267e-09,
+    "peak_profile_delta_m": 0.0003525695065036416,
+    "rest_sections": 1198
+  },
+  {
+    "event": 3,
+    "phase": "echo",
+    "frame": 457,
+    "center_error_m": 1.862645149230957e-09,
+    "peak_profile_delta_m": 0.0003508997324388474,
+    "rest_sections": 1173
+  },
+  {
+    "event": 4,
+    "phase": "send",
+    "frame": 493,
+    "center_error_m": 2.3283064365386963e-09,
+    "peak_profile_delta_m": 0.00035307364305481315,
+    "rest_sections": 1197
+  },
+  {
+    "event": 4,
+    "phase": "echo",
+    "frame": 517,
+    "center_error_m": 2.3283064365386963e-09,
+    "peak_profile_delta_m": 0.00035150564508512616,
+    "rest_sections": 1171
+  },
+  {
+    "event": 5,
+    "phase": "send",
+    "frame": 553,
+    "center_error_m": 1.6298145055770874e-09,
+    "peak_profile_delta_m": 0.0003527565859258175,
+    "rest_sections": 1198
+  },
+  {
+    "event": 5,
+    "phase": "echo",
+    "frame": 577,
+    "center_error_m": 1.862645149230957e-09,
+    "peak_profile_delta_m": 0.0003511242684908211,
+    "rest_sections": 1173
+  },
+  {
+    "event": 6,
+    "phase": "send",
+    "frame": 613,
+    "center_error_m": 1.6298145055770874e-09,
+    "peak_profile_delta_m": 0.0003527897933963686,
+    "rest_sections": 1198
+  },
+  {
+    "event": 6,
+    "phase": "echo",
+    "frame": 637,
+    "center_error_m": 1.3969838619232178e-09,
+    "peak_profile_delta_m": 0.0003511643735691905,
+    "rest_sections": 1173
+  }
+]
