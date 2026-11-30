@@ -6,13 +6,15 @@ from pathlib import Path
 import bpy
 from mathutils import Vector
 
+extra_ripple = "--extra-ripple" in sys.argv
+version = "v007" if extra_ripple else "v001"
 root = Path(__file__).resolve().parents[3]
 master_dir = root / "Shared/Assets/Effects/SensorFace"
-demo = root / "Demos/SensorFace_v001"
+demo = root / f"Demos/SensorFace_{version}"
 master_dir.mkdir(parents=True, exist_ok=True)
 demo.mkdir(parents=True, exist_ok=True)
-master = master_dir / "SensorFace_shared_v001.blend"
-fixture = demo / "SensorFace_exchange_v001.blend"
+master = master_dir / f"SensorFace_shared_{version}.blend"
+fixture = demo / f"SensorFace_exchange_{version}.blend"
 if master.exists() or fixture.exists():
     raise FileExistsError("Use a new version or rebuild in a clean checkout.")
 wave = root / "Shared/Assets/Effects/Waveform"
@@ -48,12 +50,18 @@ for poly in mesh.polygons: poly.use_smooth=True
 face = bpy.data.objects.new("ECCO sensor diaphragm",mesh)
 s.collection.objects.link(face)
 mesh.materials.append(material("Diaphragm | satin",(.47,.54,.58)))
-group = bpy.data.node_groups.new("ECCO | radial diaphragm displacement v001","GeometryNodeTree")
+group = bpy.data.node_groups.new(f"ECCO | radial diaphragm displacement {version}","GeometryNodeTree")
 for direction in ("INPUT","OUTPUT"):
     group.interface.new_socket(name="Geometry",in_out=direction,socket_type="NodeSocketGeometry")
 for label, default in [("Flex start frame",1.),("Duration frames",18.),("Peak scale m",.0035)]:
     sock=group.interface.new_socket(name=label,in_out="INPUT",socket_type="NodeSocketFloat")
     sock.default_value=default
+if extra_ripple:
+    count=group.interface.new_socket(name="Ripple cycles",in_out="INPUT",socket_type="NodeSocketFloat")
+    count.min_value=0.5
+    count.max_value=4
+    count.default_value=1.4
+    count.description="Oscillations within the original V001 settling envelope"
 inp=group.nodes.new("NodeGroupInput")
 out=group.nodes.new("NodeGroupOutput")
 def wire(value, socket):
@@ -75,7 +83,8 @@ phase=op("DIVIDE",op("SUBTRACT",clock.outputs["Frame"],inp.outputs["Flex start f
 age=op("SUBTRACT",phase,op("MULTIPLY",radius,.43))
 u=op("MINIMUM",1,op("MAXIMUM",0,op("DIVIDE",age,.57)))
 envelope=op("MULTIPLY",op("SINE",op("MULTIPLY",u,math.pi)),op("SUBTRACT",1,op("POWER",radius,4)))
-height=op("MULTIPLY",inp.outputs["Peak scale m"],op("MULTIPLY",envelope,op("SINE",op("MULTIPLY",u,math.tau*1.4))))
+angular_span=op("MULTIPLY",math.tau,inp.outputs["Ripple cycles"]) if extra_ripple else math.tau*1.4
+height=op("MULTIPLY",inp.outputs["Peak scale m"],op("MULTIPLY",envelope,op("SINE",op("MULTIPLY",u,angular_span))))
 xyz=group.nodes.new("ShaderNodeCombineXYZ"); wire(height,xyz.inputs["Z"])
 deform=group.nodes.new("GeometryNodeSetPosition")
 wire(inp.outputs["Geometry"],deform.inputs["Geometry"]); wire(xyz.outputs[0],deform.inputs["Offset"])
@@ -92,6 +101,9 @@ def linked(path,names):
     return dst.objects
 template,=linked(master,["ECCO sensor diaphragm"])
 cap=duplicate_instance(template,s.collection,"Sensor face | review",{"Flex start frame":10.,"Duration frames":22.})
+if extra_ripple:
+    set_input(cap.modifiers[0],"Ripple cycles",2.4)
+    set_input(cap.modifiers[0],"Peak scale m",.00175)
 cap.rotation_euler.y=math.pi/2
 def cylinder(name,x,r,depth,mat):
     bpy.ops.mesh.primitive_cylinder_add(vertices=96,radius=r,depth=depth,location=(x,0,0),rotation=(0,math.pi/2,0))
@@ -139,11 +151,15 @@ assert all(Path(bpy.path.abspath(lib.filepath)).exists() and lib.filepath.starts
 frames=demo/"frames";frames.mkdir(exist_ok=True)
 import json
 timings={}
+s.render.resolution_percentage=1
+bpy.ops.render.render()
+s.render.resolution_percentage=100
 for frame in [18,30,48]+[i for i in range(1,76) if i not in (18,30,48)]:
     s.frame_set(frame);s.render.filepath=str(frames/f"f{frame:04d}.png")
     tic=time.perf_counter();bpy.ops.render.render(write_still=True);elapsed=time.perf_counter()-tic
     timings[frame]=round(elapsed,4)
     assert elapsed<5,(frame,elapsed)
 (demo/"render-times.json").write_text(json.dumps(timings,indent=2))
+
 
 
