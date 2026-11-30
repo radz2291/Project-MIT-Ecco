@@ -1,0 +1,40 @@
+{
+  "reopened": "S05_straight-sub_hydraulics_v034.blend",
+  "camera_and_shared_hardware_sample_frames": [
+    1,
+    50,
+    120,
+    139,
+    175,
+    205,
+    258,
+    330,
+    400,
+    432
+  ],
+  "direct_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\BHA\\BHA_film_v008.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\BHA\\BHA_film_v012_straight-sub.blend"
+  ],
+  "native_review_range": [
+    139,
+    258
+  ],
+  "resolution": [
+    960,
+    540
+  ],
+  "fps": 24,
+  "engine": "BLENDER_EEVEE",
+  "samples": 4,
+  "renderer_warmup_seconds": 1.1914700999623165,
+  "render_seconds_mean": 0.6194117908361174,
+  "render_seconds_max": 0.960712100029923,
+  "render_seconds_total": 74.32941490033409,
+  "preview": "04-Production/Shots/S05/Previews/S05_hydraulics_v034.mp4",
+  "preview_sha256": "adb03b0513be042c8254346d655014b834b3797a27b8be7c2a81f4a6eb7f01d6",
+  "decoded_frames": 120,
+  "distinct_frames": 120,
+  "duration_seconds": 5,
+  "video_encoding": "H.264 CRF 17, yuv420p"
+}
