@@ -1,0 +1,17 @@
+{
+  "native": "S01-S02_tapered-adapter_v029.blend",
+  "frame": 238,
+  "timeline_timecode": "01:00:09:21",
+  "camera": "CAM_S01_Continuous",
+  "engine": "BLENDER_WORKBENCH",
+  "full_frame_resolution": [
+    2880,
+    1620
+  ],
+  "view": "Detail crop from the unchanged film camera",
+  "png_size": [
+    489,
+    781
+  ],
+  "seconds_to_png": 1.1635359000065364
+}
