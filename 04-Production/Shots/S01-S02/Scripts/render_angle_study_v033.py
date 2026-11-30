@@ -7,7 +7,7 @@ import traceback
 from pathlib import Path
 
 native=Path(bpy.data.filepath)
-assert native.name in {"S01-S02_wave-angle-study_v033.blend","S01-S02_wave-roll-study_v035.blend"}
+assert native.name in {"S01-S02_wave-angle-study_v033.blend","S01-S02_wave-roll-study_v035.blend","S01-S02_soft-bend_v037.blend"}
 shot=native.parent.parent
 sys.path.insert(0,str(shot/"Scripts"))
 from stable_full_export_v026 import Exporter
@@ -34,4 +34,5 @@ def run():
     finally:
         bpy.ops.wm.quit_blender()
 bpy.app.timers.register(run,first_interval=1)
+
 
