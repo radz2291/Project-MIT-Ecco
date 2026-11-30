@@ -1,0 +1,58 @@
+{
+  "source": "S05_pad-edge-cuttings_v037.blend",
+  "source_sha256": "7f4d3996c9799802f43e8cf3132bbb750ee9da00fc2eb42882b1aecd93bc4f96",
+  "native": "S05_middle-cutting_v038.blend",
+  "native_sha256": "74b209e2482140e3373513c061430d1281cc2ffb3e14bd8597d268a2f8d6fc58",
+  "marked_frame_match": 215,
+  "targeted_frames": [
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229
+  ],
+  "step_measurement_range": [
+    204,
+    221
+  ],
+  "cuttings": {
+    "S05_v018_Cutting_0_1": {
+      "peak_screen_step_change_before_pixels_per_frame_squared": 3.680280499664869,
+      "peak_screen_step_change_after_pixels_per_frame_squared": 0.32563088857900935,
+      "maximum_move_m": 0.002721725091791942,
+      "outward_lift_m": 0,
+      "clearance_samples": 137,
+      "minimum_wall_m": 0.008709688737525256,
+      "minimum_steel_vertex_distance_m": 0.012768739834427834
+    }
+  },
+  "quarter_frame_spacing": 0.25
+}

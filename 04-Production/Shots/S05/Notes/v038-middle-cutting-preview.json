@@ -1,0 +1,26 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_middle-cutting_v038.mp4",
+  "preview_sha256": "3763c80a4c9b96de45bf89eed58ec2514228983719d346ddfeb3417ab45e7602",
+  "native_sha256": "74b209e2482140e3373513c061430d1281cc2ffb3e14bd8597d268a2f8d6fc58",
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "duration_s": 18,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "backend": "EEVEE Vulkan",
+  "samples": 4,
+  "new_frames": 33,
+  "reused_frames": 399,
+  "new_render_total_seconds": 20.263374100148212,
+  "new_render_mean_seconds": 0.6140416393984307,
+  "new_render_max_seconds": 0.8390594000229612,
+  "benchmark_seconds": {
+    "197": 1.4786715999944136,
+    "210": 0.8455601999885403,
+    "215": 0.7447071999777108,
+    "229": 0.7208721999777481
+  }
+}

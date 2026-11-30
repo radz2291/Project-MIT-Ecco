@@ -1,9 +1,10 @@
-"""Ease the three cuttings as they round the marked long-pad edge."""
+"""Ease the marked cutting paths in S05 v037 or, with --middle, v038."""
 
 from hashlib import file_digest
 import json
 from pathlib import Path
 from shutil import copyfile
+import sys
 from time import perf_counter
 
 import bpy
@@ -65,22 +66,42 @@ def screen_position(position):
 
 source = Path(bpy.data.filepath)
 shot = source.parents[1]
-assert source.name == "S05_smooth-cuttings_v036.blend"
-candidate = shot / "Scenes/S05_pad-edge-cuttings_v037.blend"
+args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+assert args in ([], ["--middle"])
+if args:
+    source_stem = "S05_pad-edge-cuttings_v037"
+    source_note = "v037-pad-edge"
+    source_cache, output_cache = "v037", "v038"
+    output_stem = "S05_middle-cutting_v038"
+    output_note = "v038-middle-cutting"
+    names = ["S05_v018_Cutting_0_1"]
+    first, last = 196, 230
+    marked_frame, core_range = 215, (204, 221)
+    benchmark_frames = (197, 210, 215, 229)
+else:
+    source_stem = "S05_smooth-cuttings_v036"
+    source_note = "v036-smooth-cuttings"
+    source_cache, output_cache = "v036", "v037"
+    output_stem = "S05_pad-edge-cuttings_v037"
+    output_note = "v037-pad-edge"
+    names = [f"S05_v018_Cutting_1_{i}" for i in range(3)]
+    first, last = 51, 113
+    marked_frame, core_range = 68, (62, 100)
+    benchmark_frames = (52, 68, 82, 112)
+assert source.stem == source_stem
+candidate = shot / "Scenes" / f"{output_stem}.blend"
 assert not candidate.exists()
 source_hash = digest(source)
-source_record = json.loads((shot / "Notes/v036-smooth-cuttings.json").read_text(encoding="utf-8"))
+source_record = json.loads((shot / "Notes" / f"{source_note}.json").read_text(encoding="utf-8"))
 assert source_record["native_sha256"] == source_hash
 scene = bpy.context.scene
 assert (scene.frame_start, scene.frame_end, scene.render.fps, scene.render.fps_base) == (1, 432, 24, 1)
 assert not scene.render.use_motion_blur
-names = [f"S05_v018_Cutting_1_{i}" for i in range(3)]
 objects = [scene.objects[name] for name in names]
 root = scene.objects["S05_COMMON_AXIAL_ROTATION"]
-scene.frame_set(68)
+scene.frame_set(marked_frame)
 steel = steel_mesh()
 reference = root.matrix_world.copy()
-first, last = 51, 113
 span = np.arange(first, last + 1)
 sample_frames = [first + i / 4 for i in range((last - first) * 4 + 1)]
 
@@ -134,7 +155,7 @@ for obj in objects:
         after.append(screen_position(Vector(center) + Vector((*adjustment, 0))))
     before_step = np.linalg.norm(np.diff(before, n=2, axis=0), axis=1)
     after_step = np.linalg.norm(np.diff(after, n=2, axis=0), axis=1)
-    core = (span[1:-1] >= 62) & (span[1:-1] <= 100)
+    core = (span[1:-1] >= core_range[0]) & (span[1:-1] <= core_range[1])
     before_peak, after_peak = float(before_step[core].max()), float(after_step[core].max())
     assert after_peak < 0.55 * before_peak, (obj.name, before_peak, after_peak)
 
@@ -162,8 +183,8 @@ for obj in objects:
     }
     print("PAD EDGE", obj.name, record[obj.name], flush=True)
 
-scene.frame_set(68)
-scene.render.filepath = "//../Cache/v037/full/S05_"
+scene.frame_set(marked_frame)
+scene.render.filepath = f"//../Cache/{output_cache}/full/S05_"
 bpy.ops.wm.save_as_mainfile(filepath=str(candidate), relative_remap=False)
 bpy.ops.wm.open_mainfile(filepath=str(candidate), load_ui=False)
 scene = bpy.context.scene
@@ -172,16 +193,16 @@ assert digest(source) == source_hash
 evidence = {
     "source": source.name, "source_sha256": source_hash,
     "native": candidate.name, "native_sha256": digest(candidate),
-    "marked_frame_match": 68,
+    "marked_frame_match": marked_frame,
     "targeted_frames": sorted(changed),
-    "step_measurement_range": [62, 100],
+    "step_measurement_range": core_range,
     "cuttings": record,
     "quarter_frame_spacing": 0.25,
 }
-(shot / "Notes/v037-pad-edge.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+(shot / "Notes" / f"{output_note}.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
 
-old = shot / "Cache/v036/full"
-output = shot / "Cache/v037/full"
+old = shot / "Cache" / source_cache / "full"
+output = shot / "Cache" / output_cache / "full"
 output.mkdir(parents=True, exist_ok=True)
 scene.render.image_settings.file_format = "PNG"
 assert (scene.render.resolution_x, scene.render.resolution_y, scene.eevee.taa_render_samples) == (960, 540, 4)
@@ -200,7 +221,7 @@ def render(frame, path):
     raise RuntimeError(f"Frame {frame} exceeds the five-second frame limit")
 
 
-benchmark = {frame: render(frame, output / "benchmark.png") for frame in (52, 68, 82, 112)}
+benchmark = {frame: render(frame, output / "benchmark.png") for frame in benchmark_frames}
 times = {}
 for frame in range(1, 433):
     path = output / f"S05_{frame:04}.png"
