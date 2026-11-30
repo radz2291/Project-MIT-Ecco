@@ -1,0 +1,26 @@
+[
+  {
+    "movie": "Shots\\S01-S02\\Previews\\S02_sensor-exchange_v032.mp4",
+    "frames": 431,
+    "max_seconds": 4.64519560005283,
+    "fps": 24,
+    "size": [
+      960,
+      540
+    ],
+    "first": 240,
+    "last": 670
+  },
+  {
+    "movie": "Shots\\S04\\Previews\\S04_sensor-exchange_v050.mp4",
+    "frames": 432,
+    "max_seconds": 2.383695600030478,
+    "fps": 24,
+    "size": [
+      960,
+      540
+    ],
+    "first": 1,
+    "last": 432
+  }
+]

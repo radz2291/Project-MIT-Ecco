@@ -1,0 +1,18 @@
+[
+  {
+    "field": "Supported | shared v021 waveform",
+    "send": 56.75,
+    "echo": 98.5,
+    "duration": 11.25,
+    "pressure_mm": -1.7971326597034931,
+    "rebound_mm": 0.887002854142338
+  },
+  {
+    "field": "Reduced support | shared v021 waveform",
+    "send": 168.75,
+    "echo": 210.5,
+    "duration": 36.000010172526046,
+    "pressure_mm": -1.8811855698004365,
+    "rebound_mm": 0.8485010475851595
+  }
+]
