@@ -1,0 +1,59 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_hydraulics_v034_full.mp4",
+  "preview_sha256": "907c41c1bffd1543d4c4cfe253b60ca212cd1f86728dda6c9d8afc3a01ddb36d",
+  "profile": {
+    "source": "S05_straight-sub_hydraulics_v034.blend",
+    "native_sha256": "3cda67da7f507b1e8b18bd3cf917895cd817246aeaeba52b4858932c7e3aa5b4",
+    "engine": "BLENDER_EEVEE",
+    "backend": "Vulkan",
+    "resolution": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "samples": 4,
+    "ray_tracing": false,
+    "compositing": false
+  },
+  "duration_seconds": 18,
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "new_frames": 312,
+  "reused_excerpt_frames": 120,
+  "new_render_seconds": 309.81783359945985,
+  "new_render_mean_seconds": 0.9930058769213457,
+  "new_render_max_seconds": 4.448831100016832,
+  "all_frame_render_seconds": 384.14724849979393,
+  "all_frame_render_mean_seconds": 0.8892297418976711,
+  "all_frame_render_max_seconds": 4.448831100016832,
+  "benchmark_seconds": {
+    "1": 4.26887169998372,
+    "57": 2.6012868999969214,
+    "124": 2.260762199992314,
+    "205": 3.5415758000453934,
+    "270": 3.8110431999666616,
+    "330": 3.489140900026541,
+    "400": 2.5494732999941334,
+    "432": 4.073260299977846
+  },
+  "renderer_setup_seconds": [
+    8.912841000012122,
+    7.693669600004796,
+    4.736051200015936
+  ],
+  "over_cap_attempts": [
+    {
+      "frame": 1,
+      "seconds": 5.0839884000015445
+    },
+    {
+      "frame": 1,
+      "seconds": 6.686848900048062
+    },
+    {
+      "frame": 1,
+      "seconds": 6.133902900037356
+    }
+  ],
+  "preview_reference": "Approved S05 v020 MP4 compared at native frames 55, 140, 205, 260, 329 and 400"
+}
