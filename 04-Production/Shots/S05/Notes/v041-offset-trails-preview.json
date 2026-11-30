@@ -1,0 +1,27 @@
+{
+  "preview": "04-Production/Shots/S05/Previews/S05_offset-trails_v041.mp4",
+  "preview_sha256": "97d4952fcd2c68e2f3242d6c242ac674867bc5ee0ae093c31bfd493fb81948e7",
+  "native_sha256": "f033653e5acfe04da3bb9c4cf455fd0fbca0fc959d422f5041b38919871c8cc1",
+  "decoded_frames": 432,
+  "distinct_decoded_frames": 432,
+  "duration_s": 18,
+  "fps": 24,
+  "resolution": [
+    960,
+    540
+  ],
+  "backend": "EEVEE Vulkan",
+  "samples": 4,
+  "rendered_frames": 432,
+  "render_total_seconds": 344.4719721999136,
+  "render_mean_seconds": 0.797388824536837,
+  "render_max_seconds": 3.947156999958679,
+  "benchmark_seconds": {
+    "1": 1.036492499988526,
+    "88": 0.7226283999625593,
+    "208": 0.7242701000068337,
+    "307": 0.6925081000081263,
+    "385": 0.7081989999860525,
+    "432": 0.786322400032077
+  }
+}

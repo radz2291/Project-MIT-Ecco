@@ -1,0 +1,51 @@
+{
+  "source": "S05_outgoing-cuttings_v039.blend",
+  "source_sha256": "222bf836f9e254d1625bd30cc8c7fe4b231fc84349e3ad1c5dc5658c547f5825",
+  "native": "S05_offset-trails_v041.blend",
+  "native_sha256": "f033653e5acfe04da3bb9c4cf455fd0fbca0fc959d422f5041b38919871c8cc1",
+  "phase_offsets": [
+    {
+      "reference_frame": 88,
+      "offset_frames": -12,
+      "offset_seconds": -0.5,
+      "trails": [
+        "S05_v018_Wisp_2_2"
+      ],
+      "previous_gap_px": -14.987503635224925,
+      "planned_minimum_gap_px": 7.597703748657141,
+      "planned_minimum_3d_gap_m": 0.008852602129203618,
+      "minimum_new_gap_px": 7.59768313207344,
+      "minimum_new_3d_gap_m": 0.008832789957523346
+    },
+    {
+      "reference_frame": 208,
+      "offset_frames": 3,
+      "offset_seconds": 0.125,
+      "trails": [
+        "S05_v018_Wisp_2_22",
+        "S05_v018_Wisp_2_23"
+      ],
+      "previous_gap_px": -10.284215170389729,
+      "planned_minimum_gap_px": 6.692156497697924,
+      "planned_minimum_3d_gap_m": 0.004456476219014091,
+      "minimum_new_gap_px": 6.692163951508016,
+      "minimum_new_3d_gap_m": 0.004456477239727974
+    },
+    {
+      "reference_frame": 385,
+      "offset_frames": -17,
+      "offset_seconds": -0.7083333333333334,
+      "trails": [
+        "S05_v018_Wisp_2_7"
+      ],
+      "previous_gap_px": -10.338863425751967,
+      "planned_minimum_gap_px": 8.390899020646733,
+      "planned_minimum_3d_gap_m": 0.015572398445890027,
+      "minimum_new_gap_px": 8.39090241126875,
+      "minimum_new_3d_gap_m": 0.01557242963463068
+    }
+  ],
+  "checked_mesh_frames": 1677,
+  "minimum_wall_m": 0.003959834575653076,
+  "maximum_coordinate_error_m": 3.764896577829191e-08
+}
