@@ -1,0 +1,13 @@
+{
+  "source": "S01-S02_thicker-scan-perimeter_v043.blend",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "duration_seconds": 31.5,
+  "decoded_frames": 756,
+  "consecutive_presentation_timestamps": true,
+  "distinct_handoff_frames_237_to_290": 54,
+  "peak_render_seconds": 4.581426599994302,
+  "average_render_seconds": 1.6275427644184135,
+  "video_sha256": "6f7ade04f0f47b13c2b443fae87d3b7a316781991b3f98f587f6f7d06405e4cf"
+}
