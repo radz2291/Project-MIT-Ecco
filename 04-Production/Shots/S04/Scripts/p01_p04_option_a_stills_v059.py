@@ -3,12 +3,15 @@ from pathlib import Path
 from math import pi, cos, sin
 from time import perf_counter
 import json
+import sys
 import bpy
 
 source=Path(bpy.data.filepath)
 assert source.name=='S04_P01_P04_rigid_PE_v057.blend'
 scene=bpy.context.scene
-out=source.parent.parent/'Previews/P01-P04_Option-A_v059'
+contact_study='--backing-contact' in sys.argv
+version='v060' if contact_study else 'v059'
+out=source.parent.parent/'Previews'/f'P01-P04_Option-A_{version}'
 out.mkdir(exist_ok=True,parents=True)
 group=bpy.data.node_groups.new('Option A | reflected fronts in rigid steel','ShaderNodeTree')
 for label in ('Steel','Backing','Section contrast'):
@@ -67,7 +70,16 @@ window=mul(op('GREATER_THAN',across,.022),op('LESS_THAN',across,.978))
 wall=mul(mul(window,op('MAXIMUM',fronts,residual)),taper(plus(side,squared(mul(tangent,1/.009)))))
 dest=node('NodeGroupOutput','Static reflection study')
 feed(mul(wall,steel_level),dest.inputs['Steel'])
-# The default zero Backing output bypasses the prior absorption treatment.
+if contact_study:
+    # One short, bowed continuation of the incident front at the interface.
+    # A compact spatial envelope pins the cue to a shallow volume of backing.
+    depth=sub(radius,.16977)
+    crest=mul(.00135,sub(1,squared(mul(dx,1/.0055))))
+    profile=taper(squared(mul(sub(depth,crest),1/.00078)))
+    footprint=taper(plus(squared(mul(dx,1/.0055)),squared(mul(tangent,1/.0045))))
+    shallow=mul(op('GREATER_THAN',depth,0),op('LESS_THAN',depth,.0028))
+    strength=mul(.105,steel_level)
+    feed(mul(strength,mul(shallow,mul(profile,footprint))),dest.inputs['Backing'])
 steel=scene.objects['STEEL - capped true source section']
 assert not steel.modifiers and steel.data.shape_keys is None
 contrast=mul(.56,mul(op('MINIMUM',1,steel_level),taper(plus(side,squared(mul(tangent,1/.009))))))
@@ -119,5 +131,6 @@ for study in studies:
     times[name]=perf_counter()-start
     assert times[name]<5,(name,times[name])
 print('STILL TIMINGS',json.dumps(times),flush=True)
+
 
 
