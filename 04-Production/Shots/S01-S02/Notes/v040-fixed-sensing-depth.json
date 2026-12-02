@@ -1,0 +1,35 @@
+{
+  "fixed_depth_z_m": -727.8599853515625,
+  "static_depth_offset_m": 0.94000244140625,
+  "stationary_frames_verified": [
+    1,
+    354
+  ],
+  "maximum_stationary_matrix_delta": 1.1920928955078125e-07,
+  "scene1_camera_adjustment": [
+    141,
+    169
+  ],
+  "adjusted_push": [
+    240,
+    289
+  ],
+  "checked_frames": [
+    1,
+    95,
+    140,
+    169,
+    205,
+    238,
+    240,
+    289,
+    300,
+    354,
+    420,
+    474,
+    540,
+    600,
+    670,
+    756
+  ]
+}
