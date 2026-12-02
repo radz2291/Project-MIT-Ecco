@@ -1,0 +1,38 @@
+{
+  "source": "S01-S02_matched-bha-steel_v045.blend",
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "duration_seconds": 31.5,
+  "decoded_frames": 756,
+  "consecutive_presentation_timestamps": true,
+  "distinct_handoff_frames_237_to_290": 54,
+  "reused_v043_offscreen_frames": 428,
+  "newly_rendered_frames": 328,
+  "offscreen_pixel_checks": {
+    "1": {
+      "mean": 7.767112947476562E-06,
+      "above_2_levels": 0.00026379243827160493
+    },
+    "313": {
+      "mean": 2.127587350742033E-08,
+      "above_2_levels": 8.43942901234568E-07
+    },
+    "345": {
+      "mean": 2.1748673972865618E-08,
+      "above_2_levels": 7.233796296296296E-07
+    },
+    "474": {
+      "mean": 1.0401540073701199E-08,
+      "above_2_levels": 2.4112654320987655E-07
+    },
+    "565": {
+      "mean": 1.796628978922854E-08,
+      "above_2_levels": 6.028163580246913E-07
+    }
+  },
+  "peak_render_seconds": 2.3203,
+  "average_render_seconds": 1.1948,
+  "video_sha256": "e9720a4353d1962274b275d65a4e101af92f93ad47ab2f9a628cfc50eaf5de55",
+  "native_sha256": "d0f1fe05e981d7cf158cf9d386a3a72b0201d4b3b02e547dfe7cc22b2f913962"
+}
