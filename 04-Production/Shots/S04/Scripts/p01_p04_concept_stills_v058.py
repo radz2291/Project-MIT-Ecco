@@ -108,16 +108,16 @@ def setup(study):
     scene.frame_set(frame)
     for socket,v in zip((station,phase,steel_level,transfer),(x,p,wall_strength,back_strength)):
         socket.default_value=v
-setup(studies[0])
-bpy.ops.render.render()
-times={}
-for study in studies:
-    setup(study)
-    name=study[0]
-    scene.render.filepath=str(out/(name+'.png'))
-    start=perf_counter()
-    bpy.ops.render.render(write_still=True)
-    times[name]=perf_counter()-start
-    assert times[name]<5,(name,times[name])
-print('STILL TIMINGS',json.dumps(times),flush=True)
-
+if __name__ in ('__main__', '__blender__'):
+    setup(studies[0])
+    bpy.ops.render.render()
+    times={}
+    for study in studies:
+        setup(study)
+        name=study[0]
+        scene.render.filepath=str(out/(name+'.png'))
+        start=perf_counter()
+        bpy.ops.render.render(write_still=True)
+        times[name]=perf_counter()-start
+        assert times[name]<5,(name,times[name])
+    print('STILL TIMINGS',json.dumps(times),flush=True)
