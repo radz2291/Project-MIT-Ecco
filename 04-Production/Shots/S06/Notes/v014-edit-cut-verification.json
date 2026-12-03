@@ -1,0 +1,20 @@
+{
+  "output": "S06_reframed_measurement_opening_v014_edit-cut.mp4",
+  "sha256": "bb775932e870b2b666d203bd1742516a21328c25f89db2d9ae29ce3e5b5e4e84",
+  "source_frames": [
+    25,
+    288
+  ],
+  "fps": 24,
+  "duration_seconds": 11,
+  "resolution": [
+    800,
+    450
+  ],
+  "decoded_frames": 264,
+  "consecutive_presentation_timestamps": true,
+  "rendered_frames": 52,
+  "new_frame_samples": 4,
+  "reused_v013_frames": 212,
+  "accepted_peak_s": 4.790029000025243
+}
