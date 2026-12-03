@@ -1,6 +1,7 @@
 """Give only the opening camera glide a quicker pace."""
 from hashlib import sha256
 import json
+import sys
 from pathlib import Path
 from time import perf_counter
 
@@ -9,14 +10,16 @@ from mathutils import Vector
 
 source = Path(bpy.data.filepath)
 shot = source.parents[1]
-target = shot / "Scenes/S06_quick_opening_glide_v017.blend"
-cache = shot / "Cache/v017/opening-preview"
+stronger = "--stronger-start" in sys.argv or source.name == "S06_quick_opening_glide_v018.blend"
+version = "v018" if stronger else "v017"
+target = shot / f"Scenes/S06_quick_opening_glide_{version}.blend"
+cache = shot / f"Cache/{version}/opening-preview"
 cache.mkdir(parents=True, exist_ok=True)
 scene = bpy.context.scene
 first, rejoin = 25, 74
 width, height = 800, 450
 marks = (26, 30, 38, 46, 59, 73)
-opening_boost = .65
+opening_boost = 1.45 if stronger else .65
 
 
 def source_time(frame):
@@ -75,7 +78,7 @@ if source != target:
         curve.update()
 
     scene.frame_set(first)
-    scene.render.filepath = "//../Cache/v017/opening-preview/S06_"
+    scene.render.filepath = f"//../Cache/{version}/opening-preview/S06_"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(target), relative_remap=False, compress=True)
     bpy.ops.wm.open_mainfile(filepath=str(target), use_scripts=False)
@@ -98,9 +101,10 @@ if source != target:
 
     early_travel_ratio = travel(after, 25, 37) / travel(before, 25, 37)
     join_velocity_ratio = travel(after, 73, 74) / travel(before, 73, 74)
-    assert 1.18 < early_travel_ratio < 1.5
+    low, high = (1.55, 1.85) if stronger else (1.18, 1.5)
+    assert low < early_travel_ratio < high, early_travel_ratio
     assert abs(join_velocity_ratio - 1) < .005
-    (shot / "Notes/v017-opening-pace.json").write_text(json.dumps({
+    (shot / f"Notes/{version}-opening-pace.json").write_text(json.dumps({
         "source": source.name, "source_sha256": proof["native_sha256"],
         "native": target.name, "native_sha256": sha256(target.read_bytes()).hexdigest(),
         "retimed_frames": [first + 1, rejoin - 1],

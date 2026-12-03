@@ -1,0 +1,31 @@
+{
+  "source": "S06_smooth_tracking_pullback_v016.blend",
+  "source_sha256": "b422d4b8b791d016985983f667b4b7019df170b136d4084153778d1a5836210c",
+  "native": "S06_quick_opening_glide_v018.blend",
+  "native_sha256": "66bec999daf85af04934b7f66e7a833ac61d5d8038c6f3e44b15761f545b2ad1",
+  "retimed_frames": [
+    26,
+    73
+  ],
+  "matching_camera_frames": [
+    [
+      1,
+      25
+    ],
+    [
+      74,
+      288
+    ]
+  ],
+  "first_half_second_travel_ratio": 1.7170370557719237,
+  "join_frame_speed_ratio": 0.9994061468440035,
+  "source_time_samples": {
+    "25": 25.0,
+    "30": 35.24937738527314,
+    "37": 44.491455090990996,
+    "46": 51.68163265306122,
+    "60": 61.183673469387756,
+    "73": 73.00059159023876,
+    "74": 74.0
+  }
+}
