@@ -1,0 +1,17 @@
+{
+  "source": "S06_quick_opening_glide_v018.blend",
+  "source_sha256": "66bec999daf85af04934b7f66e7a833ac61d5d8038c6f3e44b15761f545b2ad1",
+  "native": "S06_wrap_and_casing_v019.blend",
+  "native_sha256": "973223c89e36ea045b1880c99789b48f6942d72c571e2aad05a5edf799bba696",
+  "edit_in": 25,
+  "swipe_start": 49,
+  "swipe_complete": 85,
+  "casing_source_material": "Matte steel section - reaction readability proposal",
+  "casing_hidden_at": 134,
+  "casing_axial_extent_m": [
+    0.035,
+    1.48
+  ],
+  "edited_objects_are_shot_local": true,
+  "swipe_fully_bypassed_from": 135
+}

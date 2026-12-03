@@ -1,0 +1,21 @@
+{
+  "output": "S06_wrap_and_casing_v019_edit-cut.mp4",
+  "sha256": "24b2670af0b1aed441b36ad33e07847262a80756014bf3700b7a9214cafee7ee",
+  "source_frames": [
+    25,
+    288
+  ],
+  "fps": 24,
+  "duration_seconds": 11,
+  "resolution": [
+    800,
+    450
+  ],
+  "decoded_frames": 264,
+  "consecutive_presentation_timestamps": true,
+  "rendered_frames": 110,
+  "new_frame_samples": 2,
+  "new_frame_render_percentage": 55,
+  "reused_v018_frames": 154,
+  "accepted_peak_s": 4.818909900030121
+}
