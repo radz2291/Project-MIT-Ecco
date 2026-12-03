@@ -1,0 +1,66 @@
+{
+  "video": "S06_earlier_laptop_reveal_v030_full.mp4",
+  "sha256": "d03857a7ed23c3e2439c68a654affaa1f99e29792759c97dfa565eb0a1102828",
+  "settings": {
+    "width": 576,
+    "height": 324,
+    "samples": 2,
+    "late_preferred_samples": 4
+  },
+  "frames": [
+    25,
+    288
+  ],
+  "seconds": 11,
+  "decoded_frames": 264,
+  "relative_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_style_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_world_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\MeasurementReveal\\Measurement_reveal_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\World_environment_v010.blend"
+  ],
+  "benchmark": {
+    "25": 0.7669926999951713,
+    "58": 3.9859694999759085,
+    "79": 1.2736872000386938,
+    "100": 1.7321086000301875,
+    "116": 2.3583013999741524,
+    "127": 2.2599613000056706,
+    "143": 0.8876055000000633,
+    "183": 0.6378612999687903,
+    "207": 0.9403749000048265,
+    "223": 1.1072862999862991,
+    "236": 0.9752954000141472,
+    "258": 0.5065870999824256,
+    "288": 0.5511431000195444
+  },
+  "setup_seconds": 4.9040099999983795,
+  "max_seconds": 4.9196011000312865,
+  "mean_seconds": 1.2247224541673805,
+  "total_seconds": 323.3267279001884,
+  "retries": 10,
+  "source_sha256": "60168be6265ace1d93ef527a31bdfe92a6034feddadab367e7a0ce793ba3f47d",
+  "render_sample_counts": {
+    "2": 115,
+    "4": 144,
+    "1": 5
+  },
+  "visual_review_frames": [
+    25,
+    49,
+    72,
+    99,
+    121,
+    142,
+    160,
+    180,
+    199,
+    218,
+    236,
+    258,
+    276,
+    288
+  ]
+}
