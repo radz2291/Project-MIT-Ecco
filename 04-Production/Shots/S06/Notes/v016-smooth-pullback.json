@@ -1,0 +1,75 @@
+{
+  "source": "S06_reframed_measurement_opening_v014.blend",
+  "native": "S06_smooth_tracking_pullback_v016.blend",
+  "native_sha256": "b422d4b8b791d016985983f667b4b7019df170b136d4084153778d1a5836210c",
+  "modified_camera_optics_frames": [
+    26,
+    145
+  ],
+  "original_camera_position_and_rotation_match": [
+    1,
+    288
+  ],
+  "axis_center_held_on_frames": [
+    74,
+    124
+  ],
+  "axis_samples": {
+    "25": {
+      "axis_midpoint": [
+        0.6398170590400696,
+        0.6479724645614624
+      ],
+      "projected_axis_length": 1.8904185537063007,
+      "lens_mm": 59.52000045776367
+    },
+    "42": {
+      "axis_midpoint": [
+        0.6075982451438904,
+        0.6138743162155151
+      ],
+      "projected_axis_length": 1.7139192491758817,
+      "lens_mm": 59.52000045776367
+    },
+    "57": {
+      "axis_midpoint": [
+        0.5322188138961792,
+        0.534098207950592
+      ],
+      "projected_axis_length": 1.4957028269175932,
+      "lens_mm": 58.656524658203125
+    },
+    "74": {
+      "axis_midpoint": [
+        0.5000000596046448,
+        0.4999999701976776
+      ],
+      "projected_axis_length": 1.165578405558608,
+      "lens_mm": 54.393829345703125
+    },
+    "97": {
+      "axis_midpoint": [
+        0.5,
+        0.4999999701976776
+      ],
+      "projected_axis_length": 0.8134219001273642,
+      "lens_mm": 48.59175109863281
+    },
+    "110": {
+      "axis_midpoint": [
+        0.5000000596046448,
+        0.4999999701976776
+      ],
+      "projected_axis_length": 0.7119750845754191,
+      "lens_mm": 48.0
+    },
+    "124": {
+      "axis_midpoint": [
+        0.4999999701976776,
+        0.5
+      ],
+      "projected_axis_length": 0.6411707228460473,
+      "lens_mm": 48.0
+    }
+  }
+}

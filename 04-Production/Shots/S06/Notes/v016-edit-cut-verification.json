@@ -1,0 +1,21 @@
+{
+  "output": "S06_smooth_tracking_pullback_v016_edit-cut.mp4",
+  "sha256": "d88b030b2dcab3844b12b22086f28ce1c2e45df0abae3bebc4227741292d05af",
+  "source_frames": [
+    25,
+    288
+  ],
+  "fps": 24,
+  "duration_seconds": 11,
+  "resolution": [
+    800,
+    450
+  ],
+  "decoded_frames": 264,
+  "consecutive_presentation_timestamps": true,
+  "rendered_frames": 120,
+  "new_frame_samples": 2,
+  "new_frame_render_percentage": 66,
+  "reused_v014_frames": 144,
+  "accepted_peak_s": 4.930942600010894
+}
