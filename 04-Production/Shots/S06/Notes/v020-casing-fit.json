@@ -1,0 +1,25 @@
+{
+  "source": "S06_wrap_and_casing_v019.blend",
+  "source_sha256": "973223c89e36ea045b1880c99789b48f6942d72c571e2aad05a5edf799bba696",
+  "native": "S06_fitted_casing_v020.blend",
+  "native_sha256": "977f3fdff541fac85c4f2a15de00d408e7e985aa1aa01444189b91535edfc217",
+  "frame": 48,
+  "steel_inner_diameter_mm": 317.88,
+  "steel_outer_diameter_mm": 339.725,
+  "ground_seat_diameter_mm": 340.9,
+  "casing_extent_m": [
+    0.035,
+    1.198
+  ],
+  "steel_ground_bvh_overlap": 0,
+  "cross_section_samples": 259,
+  "minimum_radial_gap_mm": 0.571712137927588,
+  "maximum_radial_gap_mm": 0.6124281025334799,
+  "benchmarks": [
+    [
+      960,
+      540,
+      1.902878499997314
+    ]
+  ]
+}
