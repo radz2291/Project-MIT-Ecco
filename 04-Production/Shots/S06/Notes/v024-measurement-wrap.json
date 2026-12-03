@@ -1,0 +1,182 @@
+{
+  "source": "S06_clean_ground_edge_v023.blend",
+  "source_sha256": "86c24d93dd5dd71ebe061263b349be030faae06c5d905ac58e8e738207f0c17c",
+  "native": "S06_eased_measurement_wrap_v024.blend",
+  "native_sha256": "908b106eb16a18f164848ad16dcef15903b87541bc16a2ef8d1a6e9d9ce7f0ef",
+  "edit_in": 25,
+  "reveal_start": 49,
+  "grid_complete": 98,
+  "texture_fade": [
+    101,
+    129
+  ],
+  "ring_fades": {
+    "A depth contour": [
+      79,
+      97
+    ],
+    "A depth contour.001": [
+      78,
+      96
+    ],
+    "A depth contour.002": [
+      76,
+      94
+    ],
+    "A depth contour.003": [
+      75,
+      93
+    ],
+    "A depth contour.004": [
+      74,
+      92
+    ],
+    "A depth contour.005": [
+      73,
+      91
+    ],
+    "A depth contour.006": [
+      71,
+      89
+    ],
+    "A depth contour.007": [
+      70,
+      88
+    ],
+    "A depth contour.008": [
+      69,
+      87
+    ],
+    "A depth contour.009": [
+      68,
+      86
+    ],
+    "A depth contour.010": [
+      66,
+      84
+    ],
+    "A depth contour.011": [
+      65,
+      83
+    ],
+    "A depth contour.012": [
+      64,
+      82
+    ],
+    "A depth contour.013": [
+      63,
+      81
+    ],
+    "A depth contour.014": [
+      61,
+      79
+    ],
+    "A depth contour.015": [
+      60,
+      78
+    ],
+    "A depth contour.016": [
+      59,
+      77
+    ],
+    "A depth contour.017": [
+      58,
+      76
+    ],
+    "A depth contour.018": [
+      56,
+      74
+    ],
+    "A depth contour.019": [
+      55,
+      73
+    ],
+    "A depth contour.020": [
+      54,
+      72
+    ],
+    "A depth contour.021": [
+      53,
+      71
+    ],
+    "A depth contour.022": [
+      51,
+      69
+    ],
+    "A depth contour.023": [
+      50,
+      68
+    ],
+    "A visible end contour": [
+      79,
+      97
+    ],
+    "A visible end contour.001": [
+      49,
+      67
+    ]
+  },
+  "line_fades": {
+    "A length contour": [
+      59,
+      74
+    ],
+    "A length contour.001": [
+      55,
+      70
+    ],
+    "A length contour.002": [
+      79,
+      94
+    ],
+    "A length contour.003": [
+      76,
+      91
+    ],
+    "A length contour.004": [
+      72,
+      87
+    ],
+    "A length contour.005": [
+      69,
+      84
+    ],
+    "A length contour.006": [
+      66,
+      81
+    ],
+    "A length contour.007": [
+      62,
+      77
+    ],
+    "A length contour.008": [
+      59,
+      74
+    ],
+    "A opening edge": [
+      59,
+      74
+    ],
+    "A opening edge.001": [
+      59,
+      74
+    ],
+    "A | upper-side longitudinal rail": [
+      64,
+      79
+    ],
+    "A | lower-side longitudinal rail": [
+      57,
+      72
+    ]
+  },
+  "camera_frames_matched": 288,
+  "relative_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_style_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_world_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\MeasurementReveal\\Measurement_reveal_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\World_environment_v010.blend"
+  ]
+}
