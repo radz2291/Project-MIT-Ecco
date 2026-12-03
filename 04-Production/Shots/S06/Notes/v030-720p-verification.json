@@ -1,0 +1,116 @@
+{
+  "video": "S06_earlier_laptop_reveal_v030_720p.mp4",
+  "sha256": "ae9d5f26891f0b143bb21a02397643b2f2aa1100dfb06862680a587d56deab51",
+  "source_sha256": "60168be6265ace1d93ef527a31bdfe92a6034feddadab367e7a0ce793ba3f47d",
+  "encoded": {
+    "height": 720,
+    "fps": 24,
+    "seconds": 11,
+    "decoded_frames": 264,
+    "width": 1280
+  },
+  "upscale": {
+    "input_width": 576,
+    "frames": [
+      25,
+      144
+    ],
+    "filter": "Lanczos",
+    "input_height": 324
+  },
+  "native": {
+    "total_seconds": 190.2246058009914,
+    "retries": 1,
+    "sample_counts": {
+      "2": 1,
+      "4": 143
+    },
+    "average_seconds": 1.3210042069513293,
+    "settings": {
+      "width": 1280,
+      "height": 720,
+      "samples": 1,
+      "late_preferred_samples": 4,
+      "backend": "vulkan",
+      "shadow_pool_size": "128",
+      "report_shadow_pool_size": "128"
+    },
+    "peak_seconds": 4.582861400034744,
+    "benchmark": {
+      "145": [
+        {
+          "seconds": 0.9142909999936819,
+          "samples": 4
+        }
+      ],
+      "161": [
+        {
+          "seconds": 0.5776117999921553,
+          "samples": 4
+        }
+      ],
+      "183": [
+        {
+          "seconds": 0.9592088999925181,
+          "samples": 4
+        }
+      ],
+      "207": [
+        {
+          "seconds": 1.3473426999989897,
+          "samples": 4
+        }
+      ],
+      "218": [
+        {
+          "seconds": 1.4607751999865286,
+          "samples": 4
+        }
+      ],
+      "223": [
+        {
+          "seconds": 2.6522497000405565,
+          "samples": 4
+        }
+      ],
+      "236": [
+        {
+          "seconds": 2.0387321999878623,
+          "samples": 4
+        }
+      ],
+      "258": [
+        {
+          "seconds": 0.9063041999470443,
+          "samples": 4
+        }
+      ],
+      "288": [
+        {
+          "seconds": 0.7170847000088543,
+          "samples": 4
+        }
+      ]
+    },
+    "frames": [
+      145,
+      288
+    ]
+  },
+  "visual_review_frames": [
+    25,
+    49,
+    72,
+    100,
+    118,
+    143,
+    144,
+    145,
+    146,
+    183,
+    218,
+    236,
+    258,
+    288
+  ]
+}
