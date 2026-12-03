@@ -1,0 +1,94 @@
+{
+  "source": "S06_matched_report_proportions_v029.blend",
+  "source_sha256": "a8125fe5e1a0df7d2783e4410090a577e6fe8de308a022923acdbe99459cfd3b",
+  "native": "S06_earlier_laptop_reveal_v030.blend",
+  "native_sha256": "60168be6265ace1d93ef527a31bdfe92a6034feddadab367e7a0ce793ba3f47d",
+  "closed_cylinder_and_wrap_unchanged_through": 174,
+  "ramp": [
+    174,
+    219
+  ],
+  "advance_frames": 18,
+  "retimed_local_curves": 2138,
+  "cues": {
+    "140": {
+      "source_time": 140.0,
+      "map_landing_progress": 0.0,
+      "report_opacity": 0.0,
+      "laptop_opacity": 0.0
+    },
+    "173": {
+      "source_time": 173.0,
+      "map_landing_progress": 0.0,
+      "report_opacity": 0.0,
+      "laptop_opacity": 0.0
+    },
+    "174": {
+      "source_time": 174.0,
+      "map_landing_progress": 0.0,
+      "report_opacity": 0.0,
+      "laptop_opacity": 0.0
+    },
+    "185": {
+      "source_time": 186.7593787288523,
+      "map_landing_progress": 0.0,
+      "report_opacity": 0.0,
+      "laptop_opacity": 0.0
+    },
+    "195": {
+      "source_time": 202.8783288888889,
+      "map_landing_progress": 0.0,
+      "report_opacity": 0.0,
+      "laptop_opacity": 0.0
+    },
+    "202": {
+      "source_time": 214.96362461819845,
+      "map_landing_progress": 0.10227096080780029,
+      "report_opacity": 0.0,
+      "laptop_opacity": 0.0
+    },
+    "208": {
+      "source_time": 224.2406212711477,
+      "map_landing_progress": 0.6470600366592407,
+      "report_opacity": 0.0,
+      "laptop_opacity": 0.0
+    },
+    "216": {
+      "source_time": 233.95185777777778,
+      "map_landing_progress": 0.9963865876197815,
+      "report_opacity": 0.3619546890258789,
+      "laptop_opacity": 0.0
+    },
+    "219": {
+      "source_time": 237.0,
+      "map_landing_progress": 1.0,
+      "report_opacity": 0.75363689661026,
+      "laptop_opacity": 0.04876899719238281
+    },
+    "240": {
+      "source_time": 258.0,
+      "map_landing_progress": 1.0,
+      "report_opacity": 1.0,
+      "laptop_opacity": 1.0
+    },
+    "258": {
+      "source_time": 276.0,
+      "map_landing_progress": 1.0,
+      "report_opacity": 1.0,
+      "laptop_opacity": 1.0
+    },
+    "270": {
+      "source_time": 288.0,
+      "map_landing_progress": 1.0,
+      "report_opacity": 1.0,
+      "laptop_opacity": 1.0
+    },
+    "288": {
+      "source_time": 306.0,
+      "map_landing_progress": 1.0,
+      "report_opacity": 1.0,
+      "laptop_opacity": 1.0
+    }
+  },
+  "scene_end": 288
+}
