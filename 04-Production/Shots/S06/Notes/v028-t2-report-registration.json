@@ -1,0 +1,27 @@
+{
+  "source": "S06_continuous_unwrap_camera_v027.blend",
+  "source_sha256": "dc5b82ad36feed6935fd7d71cf274ac0e0a025b98b6c4bf3cf55155734b517a4",
+  "native": "S06_T2_report_handoff_v028.blend",
+  "native_sha256": "2ba4369eab5eb0cb767212caef778c951cc1320e38403562d48e1c0b93379a0e",
+  "registered_tracks": {
+    "hole_size": [
+      0.5532821824381927,
+      0.10582010582010581,
+      0.6641091219096334,
+      0.99848828420257
+    ],
+    "amplitude": [
+      0.6692242114236999,
+      0.10582010582010581,
+      0.7800511508951407,
+      0.99848828420257
+    ]
+  },
+  "corresponding_vertices_per_track": 18624,
+  "source_page": 2,
+  "source_kind": "report raster tracks",
+  "review_scope": "local",
+  "artwork_packed": true,
+  "camera_and_wrap_timing_inherited": true,
+  "report_fade": "blended"
+}
