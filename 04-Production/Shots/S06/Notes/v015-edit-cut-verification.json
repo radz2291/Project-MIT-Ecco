@@ -1,0 +1,21 @@
+{
+  "output": "S06_centered_pullback_v015_edit-cut.mp4",
+  "sha256": "57de37b20258e2409f42d5947ef0824e709ef1e25a88931e11c72965e59ce400",
+  "source_frames": [
+    25,
+    288
+  ],
+  "fps": 24,
+  "duration_seconds": 11,
+  "resolution": [
+    800,
+    450
+  ],
+  "decoded_frames": 264,
+  "consecutive_presentation_timestamps": true,
+  "rendered_frames": 84,
+  "new_frame_samples": 2,
+  "new_frame_render_percentage": 66,
+  "reused_v014_frames": 180,
+  "accepted_peak_s": 4.859712500008754
+}
