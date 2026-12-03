@@ -1,0 +1,21 @@
+{
+  "output": "S06_quick_opening_glide_v017_edit-cut.mp4",
+  "sha256": "e90ec0310f0e44852813dfe472bd43068245563df7ad80dffb301ebd0149faf7",
+  "source_frames": [
+    25,
+    288
+  ],
+  "fps": 24,
+  "duration_seconds": 11,
+  "resolution": [
+    800,
+    450
+  ],
+  "decoded_frames": 264,
+  "consecutive_presentation_timestamps": true,
+  "rendered_frames": 48,
+  "new_frame_samples": 2,
+  "new_frame_render_percentage": 66,
+  "reused_v016_frames": 216,
+  "accepted_peak_s": 4.047628100030124
+}
