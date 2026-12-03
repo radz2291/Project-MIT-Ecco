@@ -1,0 +1,76 @@
+{
+  "source": "S06_bottom_up_texture_wrap_v025.blend",
+  "source_sha256": "31fbf53aecce0f9381640cdae3c94c15bd2fdf3961eb70a06e9ec93f25b40a00",
+  "native": "S06_overlapping_measurement_wrap_v026.blend",
+  "native_sha256": "14c94b0ac68c14a0d751c015bc09f533dfba78d1772a79dfba092969300fd933",
+  "ring_curves_preserved": 26,
+  "line_fades": {
+    "A length contour": [
+      58,
+      81
+    ],
+    "A length contour.001": [
+      54,
+      77
+    ],
+    "A length contour.002": [
+      80,
+      103
+    ],
+    "A length contour.003": [
+      77,
+      100
+    ],
+    "A length contour.004": [
+      72,
+      95
+    ],
+    "A length contour.005": [
+      69,
+      92
+    ],
+    "A length contour.006": [
+      66,
+      89
+    ],
+    "A length contour.007": [
+      62,
+      85
+    ],
+    "A length contour.008": [
+      58,
+      81
+    ],
+    "A opening edge": [
+      58,
+      81
+    ],
+    "A opening edge.001": [
+      58,
+      81
+    ],
+    "A | upper-side longitudinal rail": [
+      64,
+      87
+    ],
+    "A | lower-side longitudinal rail": [
+      56,
+      79
+    ]
+  },
+  "average_line_opacity_at_78": 0.6379488070065585,
+  "texture_sweep": [
+    72,
+    111
+  ],
+  "texture_feather_fraction": 0.32,
+  "unwrap_held_closed_through": 117,
+  "relative_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_style_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_world_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\MeasurementReveal\\Measurement_reveal_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\World_environment_v010.blend"
+  ]
+}

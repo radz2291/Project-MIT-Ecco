@@ -1,4 +1,4 @@
-"""Render the v024 opening proof as a verified 24 fps image sequence."""
+"""Render Scene 6 opening proofs as verified 24 fps image sequences."""
 
 import json
 from pathlib import Path
@@ -12,6 +12,7 @@ source = Path(bpy.data.filepath)
 variants = {
     "S06_eased_measurement_wrap_v024.blend": ("v024", 137, (25, 64, 82, 98, 116, 129, 137)),
     "S06_bottom_up_texture_wrap_v025.blend": ("v025", 171, (48, 75, 90, 100, 108, 114, 129, 150, 171)),
+    "S06_overlapping_measurement_wrap_v026.blend": ("v026", 171, (53, 63, 75, 81, 90, 101, 111, 114, 150)),
 }
 version, last, marks = variants[source.name]
 cache = source.parents[1] / f"Cache/{version}/wrap-preview"
@@ -76,21 +77,29 @@ if "settings" not in state:
         raise RuntimeError("No warm preview profile is below five seconds per frame")
 
 configure(**state["settings"])
-if version == "v025" and state["settings"] == {"width": 480, "height": 270, "samples": 2}:
-    previous = cache.parents[1] / "v024/wrap-preview"
+reuse = {
+    "v025": ("v024", "S06_eased_measurement_wrap_v024.blend", range(25, 48)),
+    "v026": ("v025", "S06_bottom_up_texture_wrap_v025.blend",
+             (*range(25, 53), *range(115, 172))),
+}
+if version in reuse:
+    previous_version, previous_native, reusable_frames = reuse[version]
+    previous = cache.parents[1] / previous_version / "wrap-preview"
     previous_timings = previous / "timings.json"
     if previous_timings.is_file():
         previous_state = json.loads(previous_timings.read_text())
         if previous_state["settings"] == state["settings"]:
             reused = []
-            for frame in range(25, 48):
+            for frame in reusable_frames:
+                if frame in marks:
+                    continue
                 image = previous / f"S06_{frame:04}.png"
                 elapsed = previous_state["frames"].get(str(frame), 5)
                 if image.is_file() and elapsed < 5:
                     copy2(image, cache / image.name)
                     state["frames"][str(frame)] = elapsed
                     reused.append(frame)
-            state.update(reused_frames=reused, reused_from="S06_eased_measurement_wrap_v024.blend")
+            state.update(reused_frames=reused, reused_from=previous_native)
             checkpoint()
 
 for frame in range(25, last + 1):
