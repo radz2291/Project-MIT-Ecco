@@ -1,0 +1,37 @@
+{
+  "source": "S06_flush_casing_lips_v022.blend",
+  "source_sha256": "4dac508a405e62531eed3f1b0bb6430cc4daaebf7e77a1219e62240090aa36ba",
+  "native": "S06_clean_ground_edge_v023.blend",
+  "native_sha256": "86c24d93dd5dd71ebe061263b349be030faae06c5d905ac58e8e738207f0c17c",
+  "still": "S06_clean_ground_edge_v023_fit-check.png",
+  "still_sha256": "cab6ff75e49390bbb71276b1631fefac22b8c123ae6df5de21d27b48edf98f15",
+  "review_frame": 93,
+  "backing_faces_removed": 1200,
+  "remaining_ground_faces": 5600,
+  "foreground_geometry_identical": true,
+  "camera_and_casing_match_at_review_frame": true,
+  "steel_ground_overlaps": 0,
+  "render_benchmarks": [
+    {
+      "resolution": [
+        640,
+        360
+      ],
+      "seconds": 6.772643900010735
+    },
+    {
+      "resolution": [
+        528,
+        297
+      ],
+      "seconds": 5.395890599989798
+    },
+    {
+      "resolution": [
+        480,
+        270
+      ],
+      "seconds": 4.721070500032511
+    }
+  ]
+}
