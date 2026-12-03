@@ -2,14 +2,19 @@
 
 import json
 from pathlib import Path
+from shutil import copy2
 from time import perf_counter
 
 import bpy
 
 
 source = Path(bpy.data.filepath)
-assert source.name == "S06_eased_measurement_wrap_v024.blend"
-cache = source.parents[1] / "Cache/v024/wrap-preview"
+variants = {
+    "S06_eased_measurement_wrap_v024.blend": ("v024", 137, (25, 64, 82, 98, 116, 129, 137)),
+    "S06_bottom_up_texture_wrap_v025.blend": ("v025", 171, (48, 75, 90, 100, 108, 114, 129, 150, 171)),
+}
+version, last, marks = variants[source.name]
+cache = source.parents[1] / f"Cache/{version}/wrap-preview"
 cache.mkdir(parents=True, exist_ok=True)
 timings = cache / "timings.json"
 state = json.loads(timings.read_text()) if timings.exists() else {"frames": {}, "over_cap_attempts": 0}
@@ -20,7 +25,6 @@ scene.render.image_settings.file_format = "PNG"
 scene.render.use_compositing = False
 scene.render.use_sequencer = False
 scene.eevee.shadow_pool_size = "256"
-marks = (25, 64, 82, 98, 116, 129, 137)
 
 
 def checkpoint():
@@ -47,12 +51,12 @@ scratch = cache / "benchmark.png"
 if "settings" not in state:
     for width, height, samples in ((480, 270, 2), (448, 252, 2), (384, 216, 2), (352, 198, 1)):
         configure(width, height, samples)
-        scene.frame_set(129)
+        scene.frame_set(marks[-3])
         started = perf_counter()
         bpy.ops.render.render()
         setup = perf_counter() - started
         benchmark = {}
-        for frame in (129, 98, 25, 64, 82, 116, 137):
+        for frame in reversed(marks):
             elapsed = render(frame, scratch)
             if elapsed >= 5:
                 state["over_cap_attempts"] += 1
@@ -72,7 +76,24 @@ if "settings" not in state:
         raise RuntimeError("No warm preview profile is below five seconds per frame")
 
 configure(**state["settings"])
-for frame in range(25, 138):
+if version == "v025" and state["settings"] == {"width": 480, "height": 270, "samples": 2}:
+    previous = cache.parents[1] / "v024/wrap-preview"
+    previous_timings = previous / "timings.json"
+    if previous_timings.is_file():
+        previous_state = json.loads(previous_timings.read_text())
+        if previous_state["settings"] == state["settings"]:
+            reused = []
+            for frame in range(25, 48):
+                image = previous / f"S06_{frame:04}.png"
+                elapsed = previous_state["frames"].get(str(frame), 5)
+                if image.is_file() and elapsed < 5:
+                    copy2(image, cache / image.name)
+                    state["frames"][str(frame)] = elapsed
+                    reused.append(frame)
+            state.update(reused_frames=reused, reused_from="S06_eased_measurement_wrap_v024.blend")
+            checkpoint()
+
+for frame in range(25, last + 1):
     out = cache / f"S06_{frame:04}.png"
     if str(frame) in state["frames"] and out.exists():
         continue

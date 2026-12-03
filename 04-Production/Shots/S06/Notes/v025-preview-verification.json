@@ -1,0 +1,65 @@
+{
+  "video": "S06_bottom_up_texture_wrap_v025_opening.mp4",
+  "sha256": "6e7d68ee7b1fb285eb09ca756a3ed22605750384b3d363efd3524e933df453f2",
+  "settings": {
+    "width": 480,
+    "height": 270,
+    "samples": 2
+  },
+  "frames": [
+    25,
+    171
+  ],
+  "seconds": 6.125,
+  "decoded_frames": 147,
+  "relative_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_style_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_world_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\MeasurementReveal\\Measurement_reveal_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\World_environment_v010.blend"
+  ],
+  "benchmark": {
+    "171": 1.5182362999767065,
+    "150": 0.8196635999483988,
+    "129": 2.4764868000056595,
+    "114": 2.4438252999680117,
+    "108": 1.7890713000087999,
+    "100": 1.979490199999418,
+    "90": 2.0680503000039607,
+    "75": 3.96947569999611,
+    "48": 1.5590222000028007
+  },
+  "setup_seconds": 8.260520500014536,
+  "max_seconds": 4.917876999999862,
+  "mean_seconds": 1.7974543884332406,
+  "total_seconds": 264.22579509968637,
+  "retries": 4,
+  "reused_frames": [
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "reused_from": "S06_eased_measurement_wrap_v024.blend"
+}

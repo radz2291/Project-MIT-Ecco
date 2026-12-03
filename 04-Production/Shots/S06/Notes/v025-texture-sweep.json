@@ -1,0 +1,41 @@
+{
+  "source": "S06_eased_measurement_wrap_v024.blend",
+  "source_sha256": "908b106eb16a18f164848ad16dcef15903b87541bc16a2ef8d1a6e9d9ce7f0ef",
+  "native": "S06_bottom_up_texture_wrap_v025.blend",
+  "native_sha256": "31fbf53aecce0f9381640cdae3c94c15bd2fdf3961eb70a06e9ec93f25b40a00",
+  "edit_in": 25,
+  "grid_complete_by": 89,
+  "texture_sweep": [
+    91,
+    114
+  ],
+  "held_closed_through": 117,
+  "unwrap_rejoins_original_at": 192,
+  "retimed_shape_sets": 39,
+  "context_fades": {
+    "S06 local visibility | shared digital earth": [
+      108,
+      138
+    ],
+    "S06 shared satin | housing and closures": [
+      113,
+      144
+    ],
+    "S06 shared satin | imaging caps": [
+      113,
+      144
+    ],
+    "Scene 6 | Cutaway steel casing": [
+      107,
+      144
+    ]
+  },
+  "relative_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_style_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_world_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\MeasurementReveal\\Measurement_reveal_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\World_environment_v010.blend"
+  ]
+}
