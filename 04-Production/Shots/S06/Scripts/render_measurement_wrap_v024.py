@@ -15,6 +15,7 @@ variants = {
     "S06_overlapping_measurement_wrap_v026.blend": ("v026", 171, (53, 63, 75, 81, 90, 101, 111, 114, 150)),
     "S06_continuous_unwrap_camera_v027.blend": ("v027", 206, (114, 121, 134, 148, 162, 177, 192, 202)),
     "S06_T2_report_handoff_v028.blend": ("v028", 276, (72, 89, 112, 143, 181, 222, 232, 238, 260, 276)),
+    "S06_matched_report_proportions_v029.blend": ("v029", 276, (117, 131, 155, 177, 204, 219, 231, 242, 276)),
 }
 version, last, marks = variants[source.name]
 cache = source.parents[1] / f"Cache/{version}/wrap-preview"
@@ -53,7 +54,11 @@ def configure(width, height, samples):
 scratch = cache / "benchmark.png"
 if "settings" not in state:
     profiles = ((480, 270, 2), (448, 252, 2), (384, 216, 2), (352, 198, 1))
-    for width, height, samples in profiles[2:] if version in {"v027", "v028"} else profiles:
+    if version == "v029":
+        profiles = (profiles[-1], (320, 180, 1))
+    elif version in {"v027", "v028"}:
+        profiles = profiles[2:]
+    for width, height, samples in profiles:
         configure(width, height, samples)
         scene.frame_set(marks[-3])
         started = perf_counter()
@@ -86,6 +91,7 @@ reuse = {
              (*range(25, 53), *range(115, 172))),
     "v027": ("v026", "S06_overlapping_measurement_wrap_v026.blend", range(25, 114)),
     "v028": ("v027", "S06_continuous_unwrap_camera_v027.blend", range(25, 72)),
+    "v029": ("v028", "S06_T2_report_handoff_v028.blend", (*range(25, 117), *range(243, 277))),
 }
 if version in reuse:
     previous_version, previous_native, reusable_frames = reuse[version]

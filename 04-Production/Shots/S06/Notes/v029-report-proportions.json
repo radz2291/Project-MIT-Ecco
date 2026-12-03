@@ -1,0 +1,39 @@
+{
+  "source": "S06_T2_report_handoff_v028.blend",
+  "source_sha256": "2ba4369eab5eb0cb767212caef778c951cc1320e38403562d48e1c0b93379a0e",
+  "native": "S06_matched_report_proportions_v029.blend",
+  "native_sha256": "a8125fe5e1a0df7d2783e4410090a577e6fe8de308a022923acdbe99459cfd3b",
+  "report_width_to_height": 0.22022280097007751,
+  "measured_track_proportions": {
+    "204": {
+      "hole_size": 0.22022275626659393,
+      "amplitude": 0.22022275626659393
+    },
+    "211": {
+      "hole_size": 0.22025398910045624,
+      "amplitude": 0.22025401890277863
+    },
+    "218": {
+      "hole_size": 0.22090376913547516,
+      "amplitude": 0.22090373933315277
+    },
+    "225": {
+      "hole_size": 0.22139860689640045,
+      "amplitude": 0.22139862179756165
+    },
+    "232": {
+      "hole_size": 0.22039321064949036,
+      "amplitude": 0.22039322555065155
+    },
+    "236": {
+      "hole_size": 0.22022280097007751,
+      "amplitude": 0.22022280097007751
+    },
+    "276": {
+      "hole_size": 0.22022280097007751,
+      "amplitude": 0.22022280097007751
+    }
+  },
+  "report_placement_preserved": true,
+  "camera_and_timing_inherited": true
+}

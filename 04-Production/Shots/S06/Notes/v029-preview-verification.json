@@ -1,0 +1,86 @@
+{
+  "video": "S06_matched_report_proportions_v029_preview.mp4",
+  "sha256": "f316fca79f04588811097c5acb45a4fe46d3ef2012057313dfaecb021ed319d5",
+  "settings": {
+    "width": 352,
+    "height": 198,
+    "samples": 1
+  },
+  "frames": [
+    140,
+    276
+  ],
+  "seconds": 5.708333333333333,
+  "decoded_frames": 137,
+  "relative_libraries": [
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_style_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\DigitalEnvironment\\Dependencies\\Digital_world_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\ECCO_film_v003.blend",
+    "//..\\..\\..\\Shared\\Assets\\Effects\\MeasurementReveal\\Measurement_reveal_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Hardware\\ECCO\\Dependencies\\Satin_finish_v001.blend",
+    "//..\\..\\..\\Shared\\Assets\\Environment\\Borehole\\World_environment_v010.blend"
+  ],
+  "benchmark": {
+    "242": 2.749719500017818,
+    "231": 2.371822000015527,
+    "219": 1.78538859996479,
+    "204": 2.125385500025004,
+    "177": 1.670732400030829,
+    "155": 1.3037240999983624,
+    "131": 3.416830400004983,
+    "117": 3.4597790999687277
+  },
+  "setup_seconds": 3.721953400003258,
+  "max_seconds": 4.992524999950547,
+  "mean_seconds": 1.609142400729674,
+  "total_seconds": 220.45250889996532,
+  "retries": 4,
+  "reused_frames": [
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276
+  ],
+  "reused_from": "S06_T2_report_handoff_v028.blend",
+  "report_section_samples": {
+    "frames": [
+      216,
+      242
+    ],
+    "single_sample_exceptions": [
+      240,
+      241
+    ],
+    "samples": 2
+  }
+}
