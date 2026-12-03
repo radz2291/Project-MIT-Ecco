@@ -1,0 +1,46 @@
+{
+  "source": "S06_fitted_casing_v020.blend",
+  "source_sha256": "977f3fdff541fac85c4f2a15de00d408e7e985aa1aa01444189b91535edfc217",
+  "native": "S06_aligned_casing_ends_v021.blend",
+  "native_sha256": "efc6c65170f441fa0d3a1bb70d9453f974dccd970f9512428af6ee6a17e72835",
+  "frame": 93,
+  "steel_and_seat_end_stations_m": [
+    -0.0,
+    1.2
+  ],
+  "previous_steel_end_stations_m": [
+    0.035,
+    1.198
+  ],
+  "fixed_radii": true,
+  "evaluated_steel_ground_overlaps": 0,
+  "still": "S06_aligned_casing_ends_v021.png",
+  "still_sha256": "57c9061bcd085fe78968672518f0df2ca3bb31503f17fe9312c239bd268de060",
+  "render_benchmarks": [
+    {
+      "size": [
+        960,
+        540
+      ],
+      "samples": 4,
+      "seconds": 10.43003770004725
+    },
+    {
+      "size": [
+        800,
+        450
+      ],
+      "samples": 4,
+      "seconds": 4.3314660000032745
+    }
+  ],
+  "fit_check": {
+    "file": "S06_aligned_casing_ends_v021_fit-check.png",
+    "sha256": "3df0281d715cf6593dbf0e4769037d79677d026bfc5ca0b5eef0ef99f3ada82f",
+    "resolution": [
+      960,
+      540
+    ],
+    "render_seconds": 3.6056026
+  }
+}
